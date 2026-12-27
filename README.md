@@ -5,7 +5,7 @@
 **Animated 3D icons that react to your app.**<br>
 Delete a file and the bin eats it. Unlock a feature and the padlock springs open.
 
-[See all 138 and try them](https://tinyprops.dev) &nbsp;&nbsp; [Use it](#use-it) &nbsp;&nbsp; [Ask for a prop](https://github.com/chandumakes/tinyprops/issues/new)
+[Try them all](https://tinyprops.dev) &nbsp;&nbsp; [Use it](#use-it) &nbsp;&nbsp; [Ask for a prop](https://github.com/chandumakes/tinyprops/issues/new)
 
 <img src="https://raw.githubusercontent.com/chandumakes/tinyprops/main/.github/demo.gif" width="830" alt="Eight props playing: a bin, padlock, rocket, ghost, heart, mailbox, tomato timer and lightning bolt">
 
@@ -64,7 +64,7 @@ No build step? Add this instead of installing:
 
 ## The props
 
-<a href="https://tinyprops.dev"><img src="https://raw.githubusercontent.com/chandumakes/tinyprops/main/.github/props.webp" alt="All 138 props"></a>
+<a href="https://tinyprops.dev"><img src="https://raw.githubusercontent.com/chandumakes/tinyprops/main/.github/props.webp" alt="All the props in rows"></a>
 
 <details>
 <summary>Every name, and what it's for</summary>

@@ -1,5 +1,5 @@
 // Run this after adding a prop: `npm run sync`.
-// It lists every prop in the places that need to know: names, imports, types, README, skill and package.json.
+// It lists every prop in the places that need to know: names, imports, types, README and skill.
 import fs from "node:fs";
 import { format, resolveConfig } from "prettier";
 
@@ -74,7 +74,6 @@ await write(
 const list = Object.entries(groups)
   .map(([group, all]) => `**${group}**: ${all.map((n) => `\`${n}\` ${use(n)}`).join(", ")}\n`)
   .join("\n");
-await write("README.md", swap(read("README.md"), /See all \d+/, `See all ${names.length}`));
 await write(
   "README.md",
   swap(
@@ -82,7 +81,7 @@ await write(
     /## The props\n[\s\S]*?(?=\n## )/,
     `## The props
 
-<a href="https://tinyprops.dev"><img src="https://raw.githubusercontent.com/chandumakes/tinyprops/main/.github/props.webp" alt="All ${names.length} props"></a>
+<a href="https://tinyprops.dev"><img src="https://raw.githubusercontent.com/chandumakes/tinyprops/main/.github/props.webp" alt="All the props in rows"></a>
 
 <details>
 <summary>Every name, and what it's for</summary>
@@ -103,8 +102,4 @@ await write(
   ),
 );
 
-await write(
-  "package.json",
-  swap(read("package.json"), /"description": "\d+/, `"description": "${names.length}`),
-);
 console.log(`${names.length} props listed.`);
