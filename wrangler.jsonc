@@ -1,0 +1,9 @@
+// The website: the static files in site/dist, plus /api/requests (site/worker.js).
+{
+  "name": "tinyprops",
+  "main": "site/worker.js",
+  "compatibility_date": "2026-10-01",
+  "assets": { "directory": "site/dist", "binding": "ASSETS", "not_found_handling": "404-page", "run_worker_first": ["/api/*"] },
+  "d1_databases": [{ "binding": "DB", "database_name": "tinyprops", "migrations_dir": "site/migrations" }],
+  "ratelimits": [{ "name": "LIMIT", "namespace_id": "3301", "simple": { "limit": 5, "period": 60 } }]
+}
