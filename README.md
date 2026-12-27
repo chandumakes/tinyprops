@@ -4,7 +4,7 @@ Animated 3D icons that react to your app. Delete a file and the bin eats it. Unl
 
 ![Eight props playing: a bin, padlock, rocket, ghost, heart, mailbox, tomato timer and lightning bolt](.github/demo.gif)
 
-**[See all 138 and try them](https://tinyprops.chandumakes.com)**
+**[See all 138 and try them](https://tinyprops.dev)**
 
 - **Tiny.** About 14 KB to start, then about 1.4 KB for each prop you use.
 - **No dependencies.** Its own small WebGL engine, and no image, model or sound files.
@@ -31,7 +31,7 @@ document.querySelector("tiny-prop").play() // when the file is deleted
 No build step? Add this instead of installing:
 
 ```html
-<script type="module" src="https://tinyprops.chandumakes.com/tinyprops.js"></script>
+<script type="module" src="https://tinyprops.dev/tinyprops.js"></script>
 ```
 
 In Next.js, import it in a client component. For TypeScript in React 19, add `import type {} from "tinyprops/react"`.
