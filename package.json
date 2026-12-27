@@ -1,0 +1,72 @@
+{
+  "name": "tinyprops",
+  "version": "0.1.0",
+  "description": "138 animated 3D icons for your app. No dependencies.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Chandra Sekhar (https://chandumakes.com)",
+  "homepage": "https://tinyprops.chandumakes.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/chandumakes/tinyprops.git"
+  },
+  "keywords": [
+    "3d",
+    "icons",
+    "3d-icons",
+    "animated-icons",
+    "animation",
+    "web-component",
+    "webgl",
+    "empty-state",
+    "microinteractions"
+  ],
+  "files": [
+    "dist"
+  ],
+  "sideEffects": [
+    "./dist/index.js",
+    "./dist/all.js",
+    "./dist/element.js",
+    "./dist/chunks/*"
+  ],
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./all": {
+      "types": "./dist/all.d.ts",
+      "default": "./dist/all.js"
+    },
+    "./element": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/element.js"
+    },
+    "./engine": {
+      "types": "./dist/engine.d.ts",
+      "default": "./dist/engine.js"
+    },
+    "./props/*": {
+      "types": "./dist/props/*.d.ts",
+      "default": "./dist/props/*.js"
+    },
+    "./react": {
+      "types": "./dist/react.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/build.mjs --serve",
+    "preview": "npm run build && npx wrangler d1 migrations apply DB --local && npx wrangler dev --port 3301",
+    "sync": "node scripts/sync.mjs",
+    "format": "prettier --write \"{src,site/src,site,scripts,types}/**/*.{js,mjs,ts,css}\"",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "prettier": "^3.10.3"
+  }
+}
