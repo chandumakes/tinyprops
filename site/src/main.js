@@ -27,20 +27,30 @@ const swap = (el, text) => {
       { duration: 260, easing: "cubic-bezier(.2,.9,.3,1)" },
     );
 };
-const copy = async (text, el) => {
+// Adds one to today's total, at most once per visit for each thing. Nothing about the visitor is sent.
+const counted = new Set(),
+  count = (what, prop) => {
+    const key = `${what} ${prop}`;
+    if (counted.has(key) || navigator.webdriver) return;
+    counted.add(key);
+    navigator.sendBeacon?.("/api/count", JSON.stringify({ what, prop }));
+  };
+const copy = async (text, el, what, prop) => {
   let ok = true;
   try {
     await navigator.clipboard.writeText(text);
   } catch {
     ok = false;
   }
+  if (ok) count(what, prop);
   swap(el, ok ? "Copied" : "Try again");
   clearTimeout(el.timer);
   el.timer = setTimeout(() => swap(el, "Copy"), 1500);
 };
 document
   .querySelectorAll("[data-copy]")
-  .forEach((b) => (b.onclick = () => copy(b.dataset.copy, b.querySelector("span"))));
+  .forEach((b) => (b.onclick = () => copy(b.dataset.copy, b.querySelector("span"), "install")));
+$(".star").onclick = () => count("github");
 
 const keep = (k, v) => {
     try {
@@ -357,6 +367,7 @@ addEventListener("popstate", follow);
 const open = (o, p) => {
   now = o;
   from = p;
+  count("open", o.name);
   big.removeAttribute("hold");
   big.setAttribute("name", o.name);
   $("#name").hidden = o.name !== "pencil";
@@ -668,5 +679,5 @@ const tabs = [...document.querySelectorAll(".tabs button")],
   };
 tabs.forEach((b, i) => (b.onclick = () => choose(i)));
 choose(0);
-$("#copy").onclick = () => copy($("#snippet").textContent, $("#copy"));
+$("#copy").onclick = () => copy($("#snippet").textContent, $("#copy"), "code", now.name);
 if (named()) setTimeout(follow, 250);
