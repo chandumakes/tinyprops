@@ -82,7 +82,7 @@ await write(
     /## The props\n[\s\S]*?(?=\n## )/,
     `## The props
 
-<a href="https://tinyprops.dev"><img src=".github/props.webp" alt="All ${names.length} props"></a>
+<a href="https://tinyprops.dev"><img src="https://raw.githubusercontent.com/chandumakes/tinyprops/main/.github/props.webp" alt="All ${names.length} props"></a>
 
 <details>
 <summary>Every name, and what it's for</summary>

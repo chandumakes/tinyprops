@@ -1,13 +1,13 @@
 <div align="center">
 
-<a href="https://tinyprops.dev"><img src=".github/logo.webp" width="300" alt="tinyprops"></a>
+<a href="https://tinyprops.dev"><img src="https://raw.githubusercontent.com/chandumakes/tinyprops/main/.github/logo.webp" width="300" alt="tinyprops"></a>
 
 **Animated 3D icons that react to your app.**<br>
 Delete a file and the bin eats it. Unlock a feature and the padlock springs open.
 
 [See all 138 and try them](https://tinyprops.dev) &nbsp;&nbsp; [Use it](#use-it) &nbsp;&nbsp; [Ask for a prop](https://github.com/chandumakes/tinyprops/issues/new)
 
-<img src=".github/demo.gif" width="830" alt="Eight props playing: a bin, padlock, rocket, ghost, heart, mailbox, tomato timer and lightning bolt">
+<img src="https://raw.githubusercontent.com/chandumakes/tinyprops/main/.github/demo.gif" width="830" alt="Eight props playing: a bin, padlock, rocket, ghost, heart, mailbox, tomato timer and lightning bolt">
 
 </div>
 
@@ -64,7 +64,7 @@ No build step? Add this instead of installing:
 
 ## The props
 
-<a href="https://tinyprops.dev"><img src=".github/props.webp" alt="All 138 props"></a>
+<a href="https://tinyprops.dev"><img src="https://raw.githubusercontent.com/chandumakes/tinyprops/main/.github/props.webp" alt="All 138 props"></a>
 
 <details>
 <summary>Every name, and what it's for</summary>
@@ -142,7 +142,7 @@ npm run dev # http://localhost:3300
 | `site` | The website |
 | `skills` | The skill for AI coding tools |
 
-To add a prop, follow [the guide](skills/tinyprops/references/make-a-prop.md), save it in `src/props`, put its name in `site/src/groups.json` and run `npm run sync`. Pull requests and ideas are welcome.
+To add a prop, follow [the guide](https://github.com/chandumakes/tinyprops/blob/main/skills/tinyprops/references/make-a-prop.md), save it in `src/props`, put its name in `site/src/groups.json` and run `npm run sync`. Pull requests and ideas are welcome.
 
 ## Thanks
 
