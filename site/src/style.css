@@ -1,0 +1,1092 @@
+@font-face {
+  font-family: Nunito;
+  src: url(/fonts/nunito.woff2) format("woff2");
+  font-weight: 600 800;
+  font-display: swap;
+}
+:root {
+  --spring: linear(
+    0,
+    0.058,
+    0.196,
+    0.37,
+    0.548,
+    0.709,
+    0.843,
+    0.944,
+    1.015,
+    1.058,
+    1.079,
+    1.083,
+    1.078,
+    1.065,
+    1.051,
+    1.036,
+    1.023,
+    1.012,
+    1.004,
+    0.998,
+    0.995,
+    0.993,
+    1
+  );
+  --page: #fafaf8;
+  --card: #fff;
+  --ink: #1d1b19;
+  --soft: #77726a;
+  --fill: #f2f1ee;
+  --more: #e4e2dd;
+  --on: #fff;
+  --shade: 0 30px 80px -20px #2b221833, 0 2px 8px #2b22180a;
+  --lift: 0 0 0 1px #2b22180f, 0 2px 5px #2b221814, 0 14px 32px -8px #2b22183d;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --page: #242220;
+  --card: #2f2d2a;
+  --ink: #f6f4f1;
+  --soft: #a09a91;
+  --fill: #3a3734;
+  --more: #524e49;
+  --on: #1d1b19;
+  --shade: 0 30px 80px -20px #000c;
+  --lift: 0 0 0 1px #ffffff14, 0 2px 6px #0006, 0 16px 36px -8px #000c;
+  color-scheme: dark;
+}
+/* Corners that ease into their edges, like Apple's, where the browser can draw them. */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  corner-shape: superellipse(1.6);
+}
+html {
+  scrollbar-gutter: stable;
+}
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+body {
+  background: var(--page);
+  color: var(--ink);
+  font:
+    600 15.5px/1.45 Nunito,
+    ui-rounded,
+    system-ui,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  transition:
+    background 0.5s,
+    color 0.5s;
+  overflow-x: clip;
+}
+header,
+main,
+footer {
+  width: 100%;
+  max-width: 1120px;
+  margin-inline: auto;
+  padding-inline: 28px;
+}
+a {
+  color: inherit;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--more);
+}
+a:hover {
+  text-decoration-color: currentColor;
+}
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+:focus-visible {
+  outline: 2.5px solid var(--ink);
+  outline-offset: 3px;
+}
+code,
+pre {
+  font:
+    12.5px/1.6 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    Consolas,
+    monospace;
+}
+
+/* The browser keeps the page silent until the first click. */
+#sound {
+  position: relative;
+}
+#sound::before {
+  content: "Click for sound";
+  position: absolute;
+  right: 100%;
+  top: 50%;
+  translate: 0 -50%;
+  padding-right: 4px;
+  font-size: 14px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+#sound.asleep::before {
+  opacity: 1;
+}
+@media (hover: none) and (min-width: 721px) {
+  #sound::before {
+    content: "Tap for sound";
+  }
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-block: 16px;
+}
+/* The name is a 3D prop. The flat one holds its place until that has loaded. */
+.logo {
+  --w: 148px;
+  position: relative;
+  display: block;
+  width: var(--w);
+  height: calc(var(--w) * 0.235);
+  border-radius: 12px;
+}
+.logo tiny-prop {
+  --s: calc(var(--w) * 1.235);
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  pointer-events: none;
+}
+.mark {
+  display: block;
+  width: 100%;
+  height: 100%;
+  scale: 1.03;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 4.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.tiny {
+  stroke-width: 5.8;
+  transform-origin: 0 20px;
+  transform: scale(0.56);
+}
+.logo.made .mark {
+  visibility: hidden;
+}
+nav {
+  display: flex;
+  gap: 4px;
+  color: var(--soft);
+}
+nav > * {
+  width: 40px;
+  height: 40px;
+  border-radius: 20px;
+  display: grid;
+  place-items: center;
+  transition:
+    background 0.3s,
+    color 0.3s,
+    scale 0.6s var(--spring);
+}
+nav > .star {
+  width: auto;
+  margin-left: 6px;
+  padding: 0 16px 0 12px;
+  grid-auto-flow: column;
+  gap: 8px;
+  font-weight: 700;
+  color: var(--ink);
+  background: var(--fill);
+  text-decoration: none;
+}
+@media (max-width: 420px) {
+  nav > .star {
+    width: 40px;
+    padding: 0;
+  }
+  .star span {
+    display: none;
+  }
+}
+nav > :hover {
+  color: var(--ink);
+  background: var(--fill);
+}
+nav > .star:hover {
+  background: var(--more);
+}
+nav > :active {
+  scale: 0.88;
+  transition-duration: 0.15s;
+}
+nav svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+}
+nav svg .solid {
+  fill: currentColor;
+  stroke: none;
+}
+nav svg :is(.on, .off, .sun, .moon) {
+  transform-origin: 50% 50%;
+  transition:
+    opacity 0.25s,
+    transform 0.6s var(--spring);
+}
+.on {
+  transform-origin: 45% 50% !important;
+}
+.off {
+  transform-origin: 79% 50% !important;
+}
+#sound:is(:not([aria-pressed="true"]), .asleep) .on,
+#sound[aria-pressed="true"]:not(.asleep) .off {
+  opacity: 0;
+  transform: scale(0.4);
+}
+[data-theme="light"] .sun,
+[data-theme="dark"] .moon {
+  opacity: 0;
+  transform: rotate(-70deg) scale(0.5);
+}
+/* A new theme fades in as one picture, so nothing on the page can change before the rest. */
+::view-transition-group(root) {
+  animation-duration: 0.45s;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.45s;
+  animation-timing-function: ease;
+}
+:root.switching,
+.switching :not(nav svg *),
+.switching ::before,
+.switching ::after {
+  transition: none !important;
+}
+
+main {
+  flex: 1;
+  text-align: center;
+  padding-top: 40px;
+}
+h1 {
+  font-size: clamp(34px, 4vw, 50px);
+  line-height: 1.06;
+  font-weight: 750;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+main p {
+  color: var(--soft);
+  font-size: 17px;
+  text-wrap: balance;
+  margin: 10px 0 16px;
+}
+.command {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--fill);
+  border-radius: 24px;
+  padding: 6px 6px 6px 20px;
+  transition:
+    scale 0.6s var(--spring),
+    background 0.5s;
+}
+.command span {
+  background: var(--ink);
+  color: var(--on);
+  font-weight: 750;
+  font-size: 14.5px;
+  border-radius: 18px;
+  padding: 6px 0;
+  width: 78px;
+  transition: background 0.5s;
+}
+.command:active,
+#go:active,
+#copy:active {
+  scale: 0.95;
+  transition-duration: 0.15s;
+}
+
+/* Search and kinds, in one bar. It stays in reach while you scroll, and lifts off the page once props pass under it. */
+#find {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  margin-top: 30px;
+  padding: 12px 0;
+  pointer-events: none;
+}
+.bar {
+  position: relative;
+  pointer-events: auto;
+  display: flex;
+  width: min(100%, 440px);
+  height: 48px;
+  margin: auto;
+  padding: 5px;
+  border-radius: 26px;
+  background: var(--fill);
+  color: var(--soft);
+  transition:
+    background 0.3s,
+    box-shadow 0.3s;
+}
+.bar:has(input:focus) {
+  outline: 2.5px solid var(--ink);
+  outline-offset: 2px;
+}
+.stuck .bar {
+  box-shadow: var(--lift);
+}
+[data-theme="light"] .stuck .bar {
+  background: var(--card);
+}
+[data-theme="light"] .stuck #kind {
+  background: var(--fill);
+}
+#search {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-left: 14px;
+  cursor: text;
+}
+#search svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+#search input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+  appearance: none;
+}
+#search input::placeholder {
+  color: var(--soft);
+  opacity: 1;
+}
+#search input::-webkit-search-cancel-button {
+  display: none;
+}
+#kind {
+  appearance: none;
+  flex: none;
+  height: 38px;
+  border: 0;
+  border-radius: 21px;
+  padding: 0 34px 0 16px;
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background 0.5s;
+}
+.bar::after {
+  content: "";
+  position: absolute;
+  right: 18px;
+  top: 18px;
+  width: 12px;
+  height: 12px;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+#kind option {
+  background: var(--card);
+  color: var(--ink);
+}
+/* The list matches the page where the browser lets us draw it. Elsewhere it's the system's own. */
+@supports (appearance: base-select) {
+  #kind,
+  #kind::picker(select) {
+    appearance: base-select;
+  }
+  #kind {
+    display: flex;
+    align-items: center;
+  }
+  #kind::picker-icon {
+    display: none;
+  }
+  #kind::picker(select) {
+    position-area: block-end span-inline-start;
+    margin-top: 10px;
+    padding: 6px;
+    border: 0;
+    border-radius: 26px;
+    background: var(--card);
+    box-shadow: var(--shade);
+    opacity: 0;
+    scale: 0.92;
+    transform-origin: 85% 0;
+    transition:
+      opacity 0.18s,
+      scale 0.45s var(--spring),
+      display 0.18s allow-discrete,
+      overlay 0.18s allow-discrete;
+  }
+  #kind:open::picker(select) {
+    opacity: 1;
+    scale: 1;
+  }
+  @starting-style {
+    #kind:open::picker(select) {
+      opacity: 0;
+      scale: 0.92;
+    }
+  }
+  #kind option {
+    min-width: 168px;
+    padding: 8px 14px;
+    border-radius: 20px;
+    color: var(--soft);
+    background: none;
+    cursor: pointer;
+    outline: 0;
+  }
+  #kind option:is(:hover, :focus-visible) {
+    background: var(--fill);
+    color: var(--ink);
+  }
+  #kind option:checked {
+    color: var(--ink);
+  }
+  #kind option::checkmark {
+    order: 1;
+    margin-left: auto;
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 9px;
+    background: var(--ink);
+  }
+}
+#none {
+  padding: 70px 0 0;
+}
+#none button {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+#field {
+  --n: 6;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-content: flex-start;
+  row-gap: 14px;
+  margin-top: 20px;
+  padding-bottom: 40px;
+}
+#field button[hidden] {
+  display: none;
+}
+#field button {
+  width: calc(100% / var(--n));
+  border-radius: 30px;
+  padding: 6px 0 8px;
+  color: var(--soft);
+  font-size: 14px;
+  animation: arrive 0.7s var(--spring) both;
+  animation-delay: calc(var(--i) * 22ms);
+}
+#field tiny-prop {
+  --s: clamp(84px, 10.2vw, 114px);
+  display: block;
+  margin: 0 auto 8px;
+  pointer-events: none;
+  transition: scale 0.6s var(--spring);
+}
+#field button:active tiny-prop {
+  scale: 0.92;
+  transition-duration: 0.15s;
+}
+@media (hover: hover) {
+  #field button:hover {
+    color: var(--ink);
+  }
+  #field button:hover tiny-prop {
+    scale: 1.1;
+  }
+  #field button:active tiny-prop {
+    scale: 0.96;
+  }
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    scale: 0.7;
+  }
+}
+
+/* Asking for a prop, then who made it. */
+#ask {
+  width: min(100% - 40px, 440px);
+  margin: 20px auto 0;
+  text-align: center;
+}
+#ask tiny-prop {
+  display: block;
+  margin: 0 auto 14px;
+}
+#ask h2 {
+  padding: 0;
+  margin-bottom: 16px;
+}
+.wish {
+  display: flex;
+  height: 52px;
+  padding: 6px;
+  border-radius: 28px;
+  background: var(--fill);
+  transition: background 0.5s;
+}
+.wish:focus-within {
+  outline: 2.5px solid var(--ink);
+  outline-offset: 2px;
+}
+.wish input {
+  flex: 1;
+  min-width: 0;
+  padding: 0 8px 0 16px;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 16px;
+}
+.wish input::placeholder {
+  color: var(--soft);
+  opacity: 1;
+}
+.wish button {
+  width: 84px;
+  border-radius: 22px;
+  background: var(--ink);
+  color: var(--on);
+  font-weight: 750;
+  transition:
+    scale 0.6s var(--spring),
+    background 0.5s,
+    opacity 0.3s;
+  overflow: hidden;
+}
+.wish button:active {
+  scale: 0.95;
+  transition-duration: 0.15s;
+}
+.wish button span {
+  display: block;
+}
+.wish button[aria-busy="true"] {
+  opacity: 0.5;
+}
+#ask p {
+  min-height: 22px;
+  margin-top: 10px;
+  color: var(--soft);
+}
+.trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+/* One line: the licence, the signature, the link. On a phone the signature goes on top. */
+footer {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: end;
+  padding-block: 6px 24px;
+  color: var(--soft);
+  font-size: 14px;
+  overflow: clip;
+}
+footer a {
+  justify-self: end;
+}
+#signed {
+  --s: 190px;
+  margin: calc(var(--s) * -0.12) 0 calc(var(--s) * -0.17);
+}
+@media (max-width: 720px) {
+  footer {
+    grid-template-columns: 1fr 1fr;
+  }
+  #signed {
+    grid-area: 1 / 1 / 2 / 3;
+    justify-self: center;
+    margin-bottom: 0;
+  }
+}
+
+/* The page for addresses that don't exist. */
+#lost {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-block: 0 14vh;
+}
+#lost tiny-prop {
+  --s: clamp(200px, 30vh, 270px);
+  margin-bottom: 18px;
+}
+#lost p {
+  margin-bottom: 26px;
+}
+.go {
+  display: grid;
+  place-items: center;
+  height: 52px;
+  padding: 0 30px;
+  border-radius: 27px;
+  background: var(--ink);
+  color: var(--on);
+  font-weight: 750;
+  font-size: 16px;
+  text-decoration: none;
+  transition: scale 0.6s var(--spring);
+}
+.go:active {
+  scale: 0.95;
+  transition-duration: 0.15s;
+}
+
+dialog {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  padding: 14px;
+  background: none;
+  color: inherit;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+dialog[open] {
+  display: grid;
+}
+dialog::backdrop {
+  background: none;
+}
+.veil {
+  position: fixed;
+  inset: 0;
+  background: var(--page);
+  opacity: 0;
+}
+/* Side by side: the prop on the left, everything you can change on the right. */
+.sheet {
+  position: relative;
+  width: min(100%, 820px);
+  margin: auto;
+  padding: 24px;
+  display: grid;
+  grid-template-columns: 1fr 392px;
+  gap: 24px;
+}
+.back {
+  position: absolute;
+  inset: 0;
+  background: var(--card);
+  border-radius: 52px;
+  box-shadow: var(--shade);
+  transition: background 0.5s;
+}
+.stage {
+  position: relative;
+  z-index: 1;
+  min-height: 300px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+#big {
+  position: absolute;
+  left: calc(50% - 160px);
+  top: calc(50% - 160px);
+  will-change: transform;
+  pointer-events: none;
+}
+.handle {
+  display: none;
+}
+.body {
+  position: relative;
+  text-align: left;
+}
+h2 {
+  font-size: 24px;
+  padding-right: 48px;
+  line-height: 1.2;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+#action {
+  color: var(--soft);
+  margin-top: 3px;
+}
+#go {
+  width: 100%;
+  height: 52px;
+  margin: 14px 0 8px;
+  border-radius: 27px;
+  background: var(--ink);
+  color: var(--on);
+  font-weight: 750;
+  font-size: 16px;
+  transition:
+    scale 0.6s var(--spring),
+    background 0.5s;
+  overflow: hidden;
+}
+#go span {
+  display: block;
+}
+#close {
+  position: absolute;
+  z-index: 2;
+  top: 16px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  border-radius: 18px;
+  background: var(--fill);
+  color: var(--soft);
+  display: grid;
+  place-items: center;
+  transition:
+    background 0.3s,
+    scale 0.6s var(--spring);
+}
+#close:hover {
+  color: var(--ink);
+}
+#close:active {
+  scale: 0.88;
+}
+#close svg {
+  fill: none;
+}
+
+/* The whole bar is the handle. */
+#dials {
+  display: grid;
+  gap: 6px;
+}
+.dial {
+  position: relative;
+  width: 100%;
+  text-align: left;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 22px;
+  background: var(--fill);
+  overflow: hidden;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: background 0.5s;
+}
+.dial:active {
+  cursor: grabbing;
+}
+.dial > * {
+  position: relative;
+  pointer-events: none;
+}
+.dial output {
+  color: var(--soft);
+  font-variant-numeric: tabular-nums;
+}
+.dial .level {
+  position: absolute;
+  inset: 0;
+  background: var(--more);
+  transform-origin: 0 50%;
+  transition: background 0.5s;
+}
+.dial .grip {
+  position: absolute;
+  left: 0;
+  top: 10px;
+  width: 4px;
+  height: 20px;
+  border-radius: 9px;
+  background: var(--ink);
+  transition:
+    height 0.5s var(--spring),
+    top 0.5s var(--spring),
+    background 0.5s;
+}
+.dial:active .grip {
+  height: 28px;
+  top: 6px;
+}
+.dial .home {
+  position: absolute;
+  top: 18px;
+  width: 4px;
+  height: 4px;
+  border-radius: 9px;
+  background: var(--soft);
+  opacity: 0.45;
+}
+.dial input[type="range"] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+}
+#name {
+  margin-bottom: 6px;
+  cursor: text;
+  touch-action: auto;
+}
+#name[hidden] {
+  display: none;
+}
+#name input {
+  flex: 1;
+  min-width: 0;
+  margin-left: 16px;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 16px;
+  text-align: right;
+  pointer-events: auto;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.dial:has(input:focus-visible) {
+  outline: 2.5px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.code {
+  position: relative;
+  margin-top: 8px;
+  border-radius: 30px;
+  background: var(--fill);
+  padding: 6px;
+  text-align: left;
+  transition: background 0.5s;
+}
+.tabs {
+  --w: 72px;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, var(--w));
+}
+.tabs button {
+  position: relative;
+  height: 32px;
+  font-size: 14px;
+  color: var(--soft);
+  transition: color 0.3s;
+}
+.tabs [aria-pressed="true"] {
+  color: var(--ink);
+}
+.tabs i {
+  position: absolute;
+  width: var(--w);
+  height: 32px;
+  border-radius: 18px;
+  background: var(--card);
+  translate: calc(var(--at, 0) * var(--w));
+  transition:
+    translate 0.6s var(--spring),
+    background 0.5s;
+}
+pre {
+  padding: 9px 12px 7px;
+  height: 98px;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+#copy {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  height: 32px;
+  width: 76px;
+  border-radius: 18px;
+  background: var(--ink);
+  color: var(--on);
+  font-weight: 750;
+  font-size: 14px;
+  transition:
+    scale 0.6s var(--spring),
+    background 0.5s;
+}
+
+@media (max-width: 720px) {
+  #field {
+    --n: 3;
+    row-gap: 20px;
+  }
+  #field tiny-prop {
+    --s: min(27vw, 126px);
+  }
+  header,
+  main,
+  footer {
+    padding-inline: 20px;
+  }
+  header {
+    padding-block: 12px;
+  }
+  .logo {
+    --w: clamp(132px, 42vw, 164px);
+  }
+  h1 {
+    font-size: clamp(27px, 8.7vw, 40px);
+  }
+  #sound::before {
+    content: "";
+    right: 7px;
+    top: 8px;
+    translate: none;
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border-radius: 9px;
+    background: #3f8dff;
+    box-shadow: 0 0 0 2.5px var(--page);
+  }
+  main {
+    padding-top: 30px;
+    overflow-x: clip;
+  }
+  #find {
+    margin-top: 22px;
+    padding: 10px 0;
+  }
+}
+/* On a phone the card is a sheet that comes up from the bottom. Pull it down to close. */
+@media (max-width: 759px) {
+  dialog {
+    padding: 0;
+  }
+  .sheet {
+    display: block;
+    width: 100%;
+    margin: auto 0 0;
+    padding: 0 16px calc(16px + env(safe-area-inset-bottom));
+  }
+  .back {
+    border-radius: 40px 40px 0 0;
+    box-shadow: 0 60px 0 var(--card);
+  }
+  .handle {
+    display: block;
+    position: absolute;
+    z-index: 2;
+    left: calc(50% - 18px);
+    top: 9px;
+    width: 36px;
+    height: 5px;
+    border-radius: 9px;
+    background: var(--more);
+  }
+  .stage {
+    height: clamp(180px, 29dvh, 240px);
+    min-height: 0;
+    touch-action: none;
+  }
+  .body {
+    text-align: center;
+  }
+  h2 {
+    font-size: 21px;
+    padding: 0;
+  }
+  pre {
+    height: 118px;
+  }
+  #close {
+    top: 14px;
+    right: 14px;
+  }
+}
+@media (max-width: 759px) and (max-height: 720px) {
+  .stage {
+    height: 152px;
+  }
+  #go {
+    height: 46px;
+    margin: 10px 0 6px;
+  }
+  pre {
+    height: 98px;
+  }
+}
+@media (max-width: 440px) {
+  .tabs {
+    --w: 62px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
