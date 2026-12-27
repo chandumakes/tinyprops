@@ -217,7 +217,7 @@ nav > .star {
   background: var(--fill);
   text-decoration: none;
 }
-@media (max-width: 420px) {
+@media (max-width: 350px) {
   nav > .star {
     width: 40px;
     padding: 0;
@@ -995,7 +995,7 @@ pre {
     padding-block: 12px;
   }
   .logo {
-    --w: clamp(132px, 42vw, 164px);
+    --w: 108px;
   }
   h1 {
     font-size: clamp(27px, 8.7vw, 40px);
