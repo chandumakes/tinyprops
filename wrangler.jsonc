@@ -3,7 +3,9 @@
   "name": "tinyprops",
   "main": "site/worker.js",
   "compatibility_date": "2026-10-01",
+  "routes": [{ "pattern": "tinyprops.dev", "custom_domain": true }],
+  "workers_dev": false,
   "assets": { "directory": "site/dist", "binding": "ASSETS", "not_found_handling": "404-page", "run_worker_first": ["/api/*"] },
-  "d1_databases": [{ "binding": "DB", "database_name": "tinyprops", "migrations_dir": "site/migrations" }],
+  "d1_databases": [{ "binding": "DB", "database_name": "tinyprops", "database_id": "9358b844-b246-40f9-a8ff-8fda9563412a", "migrations_dir": "site/migrations" }],
   "ratelimits": [{ "name": "LIMIT", "namespace_id": "3301", "simple": { "limit": 5, "period": 60 } }]
 }
