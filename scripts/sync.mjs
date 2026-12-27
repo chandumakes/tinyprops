@@ -77,7 +77,20 @@ const list = Object.entries(groups)
 await write("README.md", swap(read("README.md"), /See all \d+/, `See all ${names.length}`));
 await write(
   "README.md",
-  swap(read("README.md"), /## The props\n[\s\S]*?(?=\n## )/, `## The props\n\n${list}`),
+  swap(
+    read("README.md"),
+    /## The props\n[\s\S]*?(?=\n## )/,
+    `## The props
+
+<a href="https://tinyprops.dev"><img src=".github/props.webp" alt="All ${names.length} props"></a>
+
+<details>
+<summary>Every name, and what it's for</summary>
+
+${list}
+</details>
+`,
+  ),
 );
 
 const skill = "skills/tinyprops/SKILL.md";

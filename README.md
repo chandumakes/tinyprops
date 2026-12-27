@@ -1,14 +1,20 @@
-# tinyprops
+<div align="center">
 
-Animated 3D icons that react to your app. Delete a file and the bin eats it. Unlock a feature and the padlock springs open.
+<a href="https://tinyprops.dev"><img src=".github/logo.webp" width="300" alt="tinyprops"></a>
 
-![Eight props playing: a bin, padlock, rocket, ghost, heart, mailbox, tomato timer and lightning bolt](.github/demo.gif)
+**Animated 3D icons that react to your app.**<br>
+Delete a file and the bin eats it. Unlock a feature and the padlock springs open.
 
-**[See all 138 and try them](https://tinyprops.dev)**
+[See all 138 and try them](https://tinyprops.dev) &nbsp;&nbsp; [Use it](#use-it) &nbsp;&nbsp; [Ask for a prop](https://github.com/chandumakes/tinyprops/issues/new)
+
+<img src=".github/demo.gif" width="830" alt="Eight props playing: a bin, padlock, rocket, ghost, heart, mailbox, tomato timer and lightning bolt">
+
+</div>
 
 - **Tiny.** About 14 KB to start, then about 1.4 KB for each prop you use.
 - **No dependencies.** Its own small WebGL engine, and no image, model or sound files.
 - **Works anywhere.** One web component for plain HTML, React, Vue, Svelte and the rest.
+- **Considerate.** Follows light and dark, respects reduced motion, and stays silent until you turn sound on.
 
 ## Use it
 
@@ -16,17 +22,39 @@ Animated 3D icons that react to your app. Delete a file and the bin eats it. Unl
 npm install tinyprops
 ```
 
-```js
-import "tinyprops"
-```
-
 ```html
 <tiny-prop name="bin" size="120"></tiny-prop>
 ```
 
 ```js
+import "tinyprops"
+
 document.querySelector("tiny-prop").play() // when the file is deleted
 ```
+
+In React, play it once the thing has really happened:
+
+```jsx
+import { useRef } from "react"
+import "tinyprops"
+
+export function DeleteButton({ onDelete }) {
+  const bin = useRef(null)
+
+  const remove = async () => {
+    await onDelete()
+    bin.current.play()
+  }
+
+  return (
+    <button onClick={remove}>
+      <tiny-prop ref={bin} name="bin" size="48" play="none" /> Delete file
+    </button>
+  )
+}
+```
+
+In Next.js, put that in a client component. For TypeScript in React 19, add `import type {} from "tinyprops/react"`.
 
 No build step? Add this instead of installing:
 
@@ -34,9 +62,12 @@ No build step? Add this instead of installing:
 <script type="module" src="https://tinyprops.dev/tinyprops.js"></script>
 ```
 
-In Next.js, import it in a client component. For TypeScript in React 19, add `import type {} from "tinyprops/react"`.
-
 ## The props
+
+<a href="https://tinyprops.dev"><img src=".github/props.webp" alt="All 138 props"></a>
+
+<details>
+<summary>Every name, and what it's for</summary>
 
 **Status**: `check` done, `warning` warning, `stop` access denied, `wifi` offline, `hourglass` loading, `washer` refreshing, `battery` charging, `light` status, `cone` error, `ghost` page not found, `box` no results, `moon` do not disturb, `snail` slow connection, `umbrella` covered, `thermometer` almost full, `icecream` ends soon, `progress` in progress
 
@@ -55,6 +86,8 @@ In Next.js, import it in a client component. For TypeScript in React 19, add `im
 **Wins**: `heart` liked, `trophy` achievement, `popper` success, `star` rated, `gift` reward, `balloon` birthday, `medal` badge earned, `podium` leaderboard, `levelup` level up, `candle` streak, `dice` surprise me
 
 **Learn**: `compass` getting started, `bulb` new idea, `magnifier` search, `lifebuoy` help, `book` docs, `cap` course finished, `clapper` video ready, `pin` location, `lamp` focus mode, `cup` take a break, `vinyl` now playing, `burst` what’s new
+
+</details>
 
 ## Settings
 
