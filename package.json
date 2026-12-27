@@ -1,7 +1,7 @@
 {
   "name": "tinyprops",
-  "version": "0.1.0",
-  "description": "138 animated 3D icons for your app. No dependencies.",
+  "version": "0.1.1",
+  "description": "Animated 3D icons for your app. No dependencies.",
   "type": "module",
   "license": "MIT",
   "author": "Chandra Sekhar (https://chandumakes.com)",
