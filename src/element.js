@@ -17,12 +17,27 @@ export const loader = (f) => {
   load = f;
   live.forEach((e) => !e.object && e.setup());
 };
+const missed = {};
+const lose = (e) => e.toggleAttribute("failed", true);
+/** Nothing has this name. Your own props may be registered a little later, so wait before saying so. */
+const miss = (name) => {
+  if (missed[name] === true) return live.forEach((e) => e.name === name && !e.object && lose(e));
+  missed[name] ??= setTimeout(() => {
+    const stuck = [...live].filter((e) => e.name === name && !e.object);
+    missed[name] = stuck.length ? true : undefined;
+    if (!stuck.length) return;
+    stuck.forEach(lose);
+    console.warn(
+      `Tinyprops has no prop called "${name}". Check the name at https://tinyprops.dev, or register your own.`,
+    );
+  }, 2000);
+};
 const want = (name) =>
   (asked[name] ??= Promise.resolve(load?.(name))
-    .then((m) => m && register(...Object.values(m)))
+    .then((m) => (m ? register(...Object.values(m)) : miss(name)))
     .catch(() => {
       delete asked[name];
-      live.forEach((e) => e.name === name && !e.object && e.toggleAttribute("failed", true));
+      live.forEach((e) => e.name === name && !e.object && lose(e));
     }));
 /** 1 when the page behind an element is dark. Shadows have to be stronger to show there. */
 const night = (e) => {
@@ -201,6 +216,7 @@ export class TinyProp extends Base {
       if (this.name) {
         this.a11y({ title: this.name });
         if (load) want(this.name);
+        else miss(this.name);
       }
       return;
     }

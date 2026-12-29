@@ -11,7 +11,7 @@ Delete a file and the bin eats it. Unlock a feature and the padlock springs open
 
 </div>
 
-- **Tiny.** About 14 KB to start, then about 1.4 KB for each prop you use.
+- **Tiny.** About 14 KB to start, then about 1.4 KB for each prop you use (compressed, as browsers download it).
 - **No dependencies.** Its own small WebGL engine, and no image, model or sound files.
 - **Works in any web app.** One web component for plain HTML, React, Vue, Svelte and the rest.
 - **Considerate.** Follows light and dark, respects reduced motion, and stays silent until you turn sound on.
@@ -133,7 +133,12 @@ register(bin)
 - Browsers block sound until the first tap or key press on a page, so a hover before that is silent.
 - In Vue, set `isCustomElement: (tag) => tag === "tiny-prop"` in the compiler options, or it warns about an unknown component.
 - In React 18, turn `hold` and `sound` off with `undefined`, not `false`: `hold={open || undefined}`.
-- It needs WebGL 2. Anything you put inside `<tiny-prop>` shows when that's missing.
+- It needs WebGL 2, which a few browsers have turned off. Put a picture or an emoji inside, and those people see that instead of an empty space:
+
+  ```html
+  <tiny-prop name="bin" size="120"><img src="/bin.png" alt="" width="120"></tiny-prop>
+  ```
+- A misspelled name shows the same backup, and a warning in the console.
 
 ## Let your AI do it
 

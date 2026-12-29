@@ -7,7 +7,7 @@ const EYE = [0, 2.75, 8.6],
   SM = 640;
 /** Canvas size compared with the element, so things can fly out of the frame. */
 export const ROOM = 1.6;
-let gl, prog, u, maps, floor;
+let gl, prog, u, maps, floor, broken;
 const shapes = new WeakMap();
 const boot = () => {
   const canvas = document.createElement("canvas");
@@ -67,6 +67,18 @@ const boot = () => {
   };
   return true;
 };
+const ready = () => {
+  if (gl) return true;
+  if (broken) return false;
+  try {
+    return boot();
+  } catch (e) {
+    console.error(e);
+    broken = true;
+    gl = null;
+    return false;
+  }
+};
 const put = (s, upto = 1) => {
   let v = shapes.get(s);
   if (v?.gl !== gl) {
@@ -88,7 +100,7 @@ const put = (s, upto = 1) => {
 
 /** Draws a scene into a 2D canvas. One hidden WebGL canvas serves every object on the page. */
 export const draw = (root, ctx, lamp, look = [1, 1], night = 0) => {
-  if (!gl && !boot()) return false;
+  if (!ready()) return false;
   const px = ctx.canvas.width,
     list = [];
   if (!px) return true;
