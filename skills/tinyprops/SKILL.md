@@ -21,7 +21,7 @@ Settings: `size` (48 or more), `play` (`click`, `hover`, `view`, `none`), `hold`
 
 `play()` returns a promise, so you can wait for it before leaving a screen. Don't make people wait for it to use the app.
 
-TypeScript in React 19 needs `import type {} from "tinyprops/react"`.
+TypeScript in React needs `import type {} from "tinyprops/react"`.
 
 ## Before you finish
 

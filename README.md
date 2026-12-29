@@ -5,7 +5,7 @@
 **Animated 3D icons that react to your app.**<br>
 Delete a file and the bin eats it. Unlock a feature and the padlock springs open.
 
-[Try them all](https://tinyprops.dev) &nbsp;&nbsp; [Use it](#use-it) &nbsp;&nbsp; [Ask for a prop](https://github.com/chandumakes/tinyprops/issues/new)
+[Try them all](https://tinyprops.dev) &nbsp;&nbsp; [Use it](#use-it) &nbsp;&nbsp; [Will it fit?](#will-it-fit-your-app) &nbsp;&nbsp; [Ask for a prop](https://github.com/chandumakes/tinyprops/issues/new)
 
 <img src="https://raw.githubusercontent.com/chandumakes/tinyprops/main/.github/demo.gif" width="830" alt="Eight props playing: a bin, padlock, rocket, ghost, heart, mailbox, tomato timer and lightning bolt">
 
@@ -13,7 +13,7 @@ Delete a file and the bin eats it. Unlock a feature and the padlock springs open
 
 - **Tiny.** About 14 KB to start, then about 1.4 KB for each prop you use.
 - **No dependencies.** Its own small WebGL engine, and no image, model or sound files.
-- **Works anywhere.** One web component for plain HTML, React, Vue, Svelte and the rest.
+- **Works in any web app.** One web component for plain HTML, React, Vue, Svelte and the rest.
 - **Considerate.** Follows light and dark, respects reduced motion, and stays silent until you turn sound on.
 
 ## Use it
@@ -54,13 +54,27 @@ export function DeleteButton({ onDelete }) {
 }
 ```
 
-In Next.js, put that in a client component. For TypeScript in React 19, add `import type {} from "tinyprops/react"`.
+In Next.js, put that in a client component. For TypeScript in React, add `import type {} from "tinyprops/react"`.
 
 No build step? Add this instead of installing:
 
 ```html
 <script type="module" src="https://tinyprops.dev/tinyprops.js"></script>
 ```
+
+## Will it fit your app?
+
+| | |
+| --- | --- |
+| **Works with** | Plain HTML, React 18 and 19, Next.js, Vue, Svelte, Solid and Preact |
+| **Languages** | JavaScript and TypeScript, with types included |
+| **Browsers** | Chrome and Edge 97, Firefox 104, Safari 15.4, or newer |
+| **Phones** | Mobile websites, and web views inside an app. Not React Native, Flutter, SwiftUI or Jetpack Compose |
+| **Price** | Free, also for paid work. MIT licence |
+
+**Good for** the moments people should notice: a success or error, an empty screen, a first run, a wait. One on a screen is usually enough.
+
+**Not for** small icons in menus and toolbars, since props need at least 48px. They also can't play in emails, PDFs or pages without JavaScript.
 
 ## The props
 
@@ -117,6 +131,8 @@ register(bin)
 - Shadows get stronger on a dark page, and props notice the theme by themselves. On pure black no shadow can show, so use a dark grey.
 - With reduced motion on, a prop shows its key moment as a still instead of moving.
 - Browsers block sound until the first tap or key press on a page, so a hover before that is silent.
+- In Vue, set `isCustomElement: (tag) => tag === "tiny-prop"` in the compiler options, or it warns about an unknown component.
+- In React 18, turn `hold` and `sound` off with `undefined`, not `false`: `hold={open || undefined}`.
 - It needs WebGL 2. Anything you put inside `<tiny-prop>` shows when that's missing.
 
 ## Let your AI do it
