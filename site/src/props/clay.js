@@ -1,15 +1,4 @@
-import {
-  add,
-  group,
-  ball,
-  tube,
-  paint,
-  clamp,
-  ease,
-  round,
-  squash,
-  wobble,
-} from "../../../src/engine.js";
+import { add, group, ball, tube, paint, clamp, ease, round, squash } from "../../../src/engine.js";
 import { curve, heart, puff, slab, star } from "../../../src/parts.js";
 
 // Every shape is measured the same way: how far its edge is from the middle, all the way round. So any one can turn into any other.
@@ -42,7 +31,9 @@ const FORMS = [
     soft(reach(heart(0.95).map(([x, y]) => [x, y + 0.06]))),
     soft(reach(round(slab(1.42, 1.42, 0.3), true))),
   ],
-  STEPS = 7;
+  STEPS = 24,
+  START = [0.8, 2, 3.2, 4.4], // When it begins to change, and how long that takes.
+  TAKES = 0.5;
 const shape = (r) =>
   puff(
     r.map((d, i) => {
@@ -53,15 +44,15 @@ const shape = (r) =>
     2.7,
   );
 
-/** Only for "What should I make next?": a lump of clay that could be anything. */
+/** Only for asking for a prop: a lump of clay that could be anything. It never stops changing its mind. */
 export const clay = {
   name: "clay",
   title: "A lump of clay",
   use: "Next prop",
   action: "Tries on a few shapes.",
   yaw: -0.25,
-  length: 3.1,
-  hold: 0.75,
+  length: 5.4,
+  hold: 1.7,
   make(root) {
     const all = group(root, 0, 0.88),
       skin = paint("#8f6bff", 0.5),
@@ -73,9 +64,10 @@ export const clay = {
           ? shape(FORMS[i].map((r, j) => r + ((FORMS[(i + 1) % 4][j] - r) * k) / STEPS))
           : shape(FORMS[i]));
     skin.q[2] = 0.5;
+    body.noShadow = true; // It floats on a button, there is no floor.
     const ask = group(all, 0, 0.02, 0.43),
       white = paint("#fffdf7", 0.45);
-    add(
+    const hook = add(
       ask,
       tube(
         curve(
@@ -95,49 +87,31 @@ export const clay = {
       ),
       white,
     );
-    add(ask, ball(0.082), white, 0, -0.33, 0);
-    const at = [0.16, 0.78, 1.4, 2.02];
+    hook.noShadow = add(ask, ball(0.082), white, 0, -0.33, 0).noShadow = true;
     return (t) => {
       let i = 0,
         k = 0;
-      at.forEach((a, n) => {
-        if (t >= a) {
-          i = n;
-          k = ease(t, a, a + 0.24);
-        }
+      START.forEach((a, n) => {
+        if (t < a) return;
+        i = n;
+        k = ease(t, a, a + TAKES);
       });
       const s = Math.round(k * STEPS),
         done = s === STEPS,
         form = done ? (i + 1) % 4 : i,
-        step = done ? 0 : s;
+        step = done ? 0 : s,
+        // Swaying and bobbing start and end at nothing, so one round runs into the next.
+        turn = t < 0 ? 0 : (t / this.length) * Math.PI * 2;
       body.shape = look(form, step);
-      body.z = (form * 20 + step) * 1e-6;
+      body.z = (form * 100 + step) * 1e-6;
       skin.c = tones[i].map((v, n) => v + (tones[(i + 1) % 4][n] - v) * k);
-      const calm = 1 - ease(t, 2.75, 3.05),
-        pinch = at.reduce(
-          (n, a) => n + ease(t, a - 0.1, a + 0.06) * (1 - ease(t, a + 0.08, a + 0.2)),
-          0,
-        ),
-        pop = at.reduce((n, a) => n + wobble(t, a + 0.18, 15, 6.5), 0) * calm;
-      squash(all, -pinch * 0.16 + pop * 0.13);
-      all.y = 0.88 + Math.max(0, pop) * 0.16;
-      all.rz =
-        at.reduce((n, a, j) => n + wobble(t, a + 0.16, 11, 6) * (j % 2 ? -0.12 : 0.12), 0) * calm;
+      squash(all, Math.sin(k * Math.PI) * -0.09 + Math.sin(turn * 3) * 0.012);
+      all.y = 0.88 + Math.sin(turn * 2) * 0.025;
+      all.rz = Math.sin(turn * 2) * 0.07;
       const q =
-        t < 0
-          ? 1
-          : 1 - ease(t, 0.06, 0.2) + ease(t, 2.22, 2.42) + wobble(t, 2.4, 15, 7) * 0.3 * calm;
-      ask.sx = ask.sy = Math.max(0.001, q);
-      ask.sz = Math.max(0.001, Math.min(1, q));
+        1 - ease(t, START[0] - 0.1, START[0] + 0.2) + ease(t, START[3] + 0.35, START[3] + 0.7);
+      ask.sx = ask.sy = ask.sz = Math.max(0.001, q);
       ask.show = q > 0.02;
     };
-  },
-  sound(s) {
-    [392, 523, 659, 784].forEach((n, i) => {
-      const a = 0.16 + i * 0.62;
-      s.tone(n * 0.5, n * 0.8, 0.1, 0.1, a, "triangle", 0.01);
-      s.hiss(600, 0.1, 0.04, a, 1100, 0.03);
-      s.tone(n, n, 0.2, 0.07, a + 0.2, "triangle");
-    });
   },
 };
