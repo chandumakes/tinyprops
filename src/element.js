@@ -3,7 +3,8 @@ import { bake, draw, scene, soundLag, speak, wakeSound, ROOM } from "./engine.js
 const objects = {},
   live = new Set();
 let running = false,
-  last = 0;
+  last = 0,
+  pace = 0;
 /** Makes objects available to <tiny-prop name="…">. */
 export const register = (...list) =>
   list.forEach((o) => {
@@ -96,12 +97,16 @@ const wake = () => {
   if (!running) {
     running = true;
     last = performance.now();
+    pace = 0;
     requestAnimationFrame(tick);
   }
 };
 const tick = (now) => {
-  const dt = Math.min(0.04, Math.max(0, now - last) / 1000);
+  // One slow frame doesn't make a prop jump ahead. A device that's always slow keeps real time.
+  const gap = Math.max(0, now - last) / 1000,
+    dt = Math.min(gap, Math.max(0.04, Math.min(0.25, pace * 1.5)));
   last = now;
+  pace = gap;
   let busy = false;
   live.forEach((e) => {
     if (e.step(dt)) busy = true;
@@ -322,10 +327,13 @@ export class TinyProp extends Base {
     this.cues.sort((a, b) => a.at - b.at);
     this.cue();
   }
-  cue() {
+  cue(dt = 0) {
     const lag = soundLag(),
       stop = this.hasAttribute("hold") && this.t <= this.object.hold ? this.object.hold : 1e9;
-    while (this.cues.length && this.cues[0].at <= Math.min(stop, this.t + lag + 0.05)) {
+    while (
+      this.cues.length &&
+      this.cues[0].at <= Math.min(stop, this.t + lag + Math.max(0.05, dt))
+    ) {
       const { kind, at, a } = this.cues.shift();
       if (at < this.t - 0.1) continue;
       a[kind === "tone" ? 4 : 3] = Math.max(0, at - this.t - lag);
@@ -351,7 +359,7 @@ export class TinyProp extends Base {
       const hold = this.hasAttribute("hold"),
         was = this.t;
       this.t += dt;
-      if (this.cues.length) this.cue();
+      if (this.cues.length) this.cue(dt);
       if (hold && was <= o.hold && this.t >= o.hold) {
         this.t = o.hold;
         this.held = true;
