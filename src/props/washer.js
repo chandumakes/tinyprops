@@ -20,7 +20,7 @@ export const washer = {
   name: "washer",
   title: "Washing machine",
   use: "Refreshing",
-  action: "Tumbles, shakes, and it's done.",
+  action: "Tumbles, shakes, and it’s done.",
   yaw: -0.42,
   length: 3.9,
   hold: 1.6,

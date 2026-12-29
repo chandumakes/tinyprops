@@ -5,7 +5,7 @@ export const chameleon = {
   name: "chameleon",
   title: "Chameleon",
   use: "Theme changed",
-  action: "Changes color from nose to tail.",
+  action: "Changes colour from nose to tail.",
   yaw: -0.2,
   length: 1.9,
   hold: 0.8,

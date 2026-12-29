@@ -128,6 +128,22 @@ const points = (s) =>
     return [+w, all.split("|")];
   };
 
+const spell = (text) =>
+    (text ?? "")
+      .trim()
+      .slice(0, 32)
+      .replace(/[ßæÆœŒıøØłŁđĐðÐþÞ’‘–]/g, (c) => PLAIN[c])
+      .normalize("NFD"),
+  marks = (c) => MARKS[c] ?? BELOW[c];
+/** Whether the pen knows every letter. If not, it draws a scribble. */
+export const writes = (text) => {
+  const plain = spell(text);
+  return (
+    /[\p{L}\d]/u.test(plain) &&
+    [...plain].every((c) => LETTERS[c] || marks(c) || !/[\p{L}\p{M}\p{N}]/u.test(c))
+  );
+};
+
 /** Turns text into the paths a pen takes, one list of points for each time it touches the paper. */
 export const write = (text) => {
   const out = [],
@@ -139,16 +155,7 @@ export const write = (text) => {
       out.push(...late.splice(0));
       open = null;
     };
-  const plain = (text ?? "")
-      .trim()
-      .slice(0, 32)
-      .replace(/[ßæÆœŒıøØłŁđĐðÐþÞ’‘–]/g, (c) => PLAIN[c])
-      .normalize("NFD"),
-    marks = (c) => MARKS[c] ?? BELOW[c];
-  const known =
-      /[\p{L}\d]/u.test(plain) &&
-      [...plain].every((c) => LETTERS[c] || marks(c) || !/[\p{L}\p{M}\p{N}]/u.test(c)),
-    chars = known ? [...plain] : [null];
+  const chars = writes(text) ? [...spell(text)] : [null];
   chars.forEach((c, i) => {
     if (c && !LETTERS[c]) {
       if (!marks(c)) {
