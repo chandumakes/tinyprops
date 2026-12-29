@@ -195,9 +195,10 @@ export class TinyProp extends Base {
         this.seen = e.isIntersecting;
         if (this.seen) {
           this.build();
-          this.dirty = true;
-          wake();
+          this.fit();
         }
+        // Out of view, it gives its picture's memory back. On a long page that adds up.
+        else this.ctx.canvas.width = 0;
         if (first && e.intersectionRatio > 0.5) {
           this.met = true;
           if (this.trigger === "view") this.play({ silent: true });
@@ -288,13 +289,16 @@ export class TinyProp extends Base {
     const w = Math.round(
       this.clientWidth * ROOM * (this.clientWidth < 120 ? 3 : Math.min(devicePixelRatio || 1, 2)),
     );
-    if (w && this.ctx.canvas.width !== w) this.ctx.canvas.width = this.ctx.canvas.height = w;
+    const wiped = w && this.ctx.canvas.width !== w;
+    if (wiped) this.ctx.canvas.width = this.ctx.canvas.height = w;
     if (!this.lit) {
       this.lit = true;
       this.look();
       this.night = this.dark;
     }
     this.dirty = true;
+    // Resizing wipes the picture. Draw it again right away, or it blinks.
+    if (wiped && this.root && this.seen) this.step(0);
     wake();
   }
   /** Plays the action once. Resolves when it has finished, reached its hold point, or was taken off the page. */
