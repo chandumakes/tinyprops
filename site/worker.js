@@ -20,11 +20,11 @@ const request = async (body, env, who) => {
   return meta.changes ? say(200) : say(429);
 };
 
-// One number per day for each of these. "open" and "code" also say which prop.
+// One number per day for each of these. All but the last two also say which prop.
 const count = async (body, env, who) => {
   const what = body?.what,
     prop = body?.prop ?? "";
-  const known = ["open", "code"].includes(what)
+  const known = ["open", "code", "png", "gif", "mp4"].includes(what)
     ? names.includes(prop)
     : ["install", "github"].includes(what) && prop === "";
   if (!known) return say(400);
