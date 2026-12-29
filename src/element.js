@@ -214,6 +214,8 @@ export class TinyProp extends Base {
     this.hush();
     this.sizes.disconnect();
     this.views.disconnect();
+    // Being moved to another place on the page also ends up here, and that carries on playing.
+    queueMicrotask(() => this.isConnected || this.settle());
   }
   attributeChangedCallback(k, was, now) {
     if (k === "size") this.style.setProperty("--s", /\D/.test(now ?? "") ? now : `${now}px`);
@@ -234,6 +236,7 @@ export class TinyProp extends Base {
     const o = objects[this.name];
     if (!o) {
       this.hush();
+      this.settle();
       this.object = this.root = null;
       this.t = -1;
       this.held = false;
@@ -247,6 +250,7 @@ export class TinyProp extends Base {
     this.a11y(o);
     if (this.object !== o) {
       this.hush();
+      this.settle();
       this.object = o;
       this.root = null;
       this.t = -1;
@@ -293,7 +297,7 @@ export class TinyProp extends Base {
     this.dirty = true;
     wake();
   }
-  /** Plays the action once. Resolves when it has finished (or reached its hold point). */
+  /** Plays the action once. Resolves when it has finished, reached its hold point, or was taken off the page. */
   start({ silent, volume = 1 } = {}) {
     if (!this.object) {
       const n = this.name;
@@ -303,6 +307,7 @@ export class TinyProp extends Base {
           })
         : Promise.resolve();
     }
+    if (!this.isConnected) return Promise.resolve();
     this.build();
     if (this.t < 0 || this.held) {
       this.t = this.held ? (this.object.back ?? this.object.hold) : 0;
@@ -347,9 +352,13 @@ export class TinyProp extends Base {
     this.voice = null;
     if (speaker === this) speaker = null;
   }
-  end() {
+  /** Lets go of whoever is waiting for play(). */
+  settle() {
     this.finish?.();
-    this.done = null;
+    this.done = this.finish = null;
+  }
+  end() {
+    this.settle();
     this.dispatchEvent(new Event("played", { bubbles: true }));
   }
   step(dt) {
