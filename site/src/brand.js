@@ -41,11 +41,13 @@ home.onpointerenter = (e) => e.pointerType === "mouse" && colourful(true);
 home.onpointerleave = () => colourful(false);
 home.onfocus = () => home.matches(":focus-visible") && colourful(true);
 home.onblur = () => colourful(false);
+// The flat name goes once the 3D one has really been drawn. Without 3D it stays.
 const arrived = () => {
-  if (brand.root && !brand.hasAttribute("failed")) home.classList.add("made");
+  if (brand.hasAttribute("failed")) return;
+  if (brand.root && brand.seen && !brand.dirty) home.classList.add("made");
+  else requestAnimationFrame(arrived);
 };
-requestAnimationFrame(() => requestAnimationFrame(arrived));
-setTimeout(arrived, 400);
+requestAnimationFrame(arrived);
 if (!calm)
   setTimeout(() => {
     colourful(true);

@@ -1,5 +1,6 @@
 import { build, context } from "esbuild";
 import fs from "node:fs";
+import path from "node:path";
 import zlib from "node:zlib";
 const serve = process.argv.includes("--serve"),
   props = fs.readdirSync("src/props").map((f) => f.replace(".js", ""));
@@ -76,25 +77,109 @@ await Promise.all(
   }),
 );
 const each = (Object.values(SIZES).reduce((a, b) => a + +b, 0) / props.length).toFixed(1);
-// The words in each prop's address, made the same way as in main.js.
-const LABELS = props.map((p) =>
-  fs
-    .readFileSync(`src/props/${p}.js`, "utf8")
-    .match(/ use: "([^"]+)"/)[1]
-    .toLowerCase()
-    .replace(/[’']/g, "")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, ""),
-);
+// Every prop gets a page of its own, so a shared link shows that prop.
+const { props: all } = await import("../src/all.js"),
+  { GPT, heading, slug } = await import("../site/src/address.js"),
+  { facts, near, tile, tint } = await import("../site/src/facts.js"),
+  { coloured, snippet } = await import("../site/src/code.js"),
+  { line } = await import("../site/src/lines.js"),
+  groups = JSON.parse(fs.readFileSync("site/src/groups.json", "utf8")),
+  choice = (all) =>
+    all
+      .map((k, i) => `<button type="button" value="${k}" aria-pressed="${!i}">${k}</button>`)
+      .join(""),
+  PAGES = Object.fromEntries(all.map((o) => [o.name, slug(o)])),
+  HOST = "https://tinyprops.dev",
+  safe = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 const page = () => {
   fs.copyFileSync("site/src/404.html", "site/dist/404.html");
-  fs.writeFileSync(
-    "site/dist/index.html",
-    fs
+  const source = fs
       .readFileSync("site/src/index.html", "utf8")
       .replaceAll("{{size}}", size)
       .replaceAll("{{count}}", props.length)
-      .replaceAll("{{each}}", each),
+      .replaceAll("{{each}}", each)
+      .replace("{{kinds}}", choice(["All", ...Object.keys(groups)]))
+      .replace("{{gpt}}", safe(GPT)),
+    // The homepage carries a folded page of one prop. A prop's own page has no grid.
+    home = source.replace(/<!--.*?-->/g, "").replace("{{tiles}}", all.map(tile).join("")),
+    alone = source.replace(/<!--(home|fold)-->.*?<!--\/\1-->/gs, "").replace(/<!--.*?-->/g, "");
+  fs.writeFileSync("site/dist/index.html", home);
+  for (const o of all) {
+    const address = `${HOST}/${PAGES[o.name]}`,
+      f = facts(o),
+      { prev, next, html: beside } = near(all, o);
+    let html = alone;
+    for (const [was, now] of [
+      [/<title>.*<\/title>/, `<title>${safe(heading(o))}</title>`],
+      [
+        /(name="description" content=")[^"]*/,
+        `$1${safe(line(o))} Free: copy it for HTML or React, or download a GIF, MP4 or PNG.`,
+      ],
+      [/(rel="canonical" href=")[^"]*/, `$1${address}`],
+      [/(og:title" content=")[^"]*/, `$1${safe(o.title)} | Tinyprops`],
+      [/(og:description" content=")[^"]*/, `$1${safe(line(o))}`],
+      [/(og:image" content=")[^"]*/, `$1${HOST}/share/${o.name}.jpg`],
+      [/(og:url" content=")[^"]*/, `$1${address}`],
+      [/<html lang="en">/, `<html lang="en" data-view="page">`],
+      [/<article id="page" hidden>/, `<article id="page" data-name="${o.name}">`],
+      [/id="prev" href="\//, `$&${slug(prev)}`],
+      [/id="next" href="\//, `$&${slug(next)}`],
+      [/<div id="show"/, `$& style="${tint(o)}"`],
+      [/(id="prev".*?<\/a><span><i><\/i>)/, `$1${beside}`],
+      [
+        /<pre id="snippet">/,
+        `$&${coloured(snippet(o, { text: o.name === "pencil" ? "tinyprops" : "" }))}`,
+      ],
+    ]) {
+      if (!was.test(html)) throw Error(`index.html has nothing like ${was}`);
+      html = html.replace(was, now);
+    }
+    html = html.replace(/<tiny-prop (id="big" )?class="p"/g, `$& name="${o.name}"`);
+    html = html.replace(/(data-fill="(\w+)"[^>]*>)/g, (tag, _, key) => tag + safe(f[key]));
+    if (o.name === "pencil")
+      html = html
+        .replace(/(id="name"[^>]*) hidden/, "$1")
+        .replace(/class="p" name="pencil"/g, '$& text="tinyprops"');
+    // Cloudflare serves done.html as /done. The preview needs a folder for that.
+    const file = `site/dist/${PAGES[o.name]}${serve ? "/index" : ""}.html`;
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.writeFileSync(file, html);
+  }
+  // A short name works too: /bin goes to /deleted, unless that's already another prop's page.
+  fs.writeFileSync(
+    "site/dist/_redirects",
+    Object.entries(PAGES)
+      .filter(([n]) => !Object.values(PAGES).includes(n))
+      .map(([n, p]) => `/${n} /${p} 301\n`)
+      .join(""),
+  );
+  // What ChatGPT and other AIs read to pick a prop for someone's app.
+  fs.writeFileSync(
+    "site/dist/llms.txt",
+    `# Tinyprops
+
+> Animated 3D icons for the moments in an app. Each one is a small web component that plays its action when the app calls play(). Free, MIT licence.
+
+Install: npm install tinyprops, then import "tinyprops". Without a build step: <script type="module" src="${HOST}/tinyprops.js"></script>
+Show one: <tiny-prop name="bin" size="120" sound></tiny-prop>
+Play it when the moment happens: document.querySelector("tiny-prop").play()
+React types and everything else: https://github.com/chandumakes/tinyprops
+
+When someone asks which props fit their app, ask what the app does, then suggest a prop for each moment people will notice: something finished, sent, paid, failed or empty. A few well placed ones beat many. Use only the names below.
+
+## Props
+
+${all.map((o) => `- [${o.name}](${HOST}/${PAGES[o.name]}): ${o.use}. ${facts(o).about}`).join("\n")}
+`,
+  );
+  const urls = ["", ...Object.values(PAGES)].map((p) => `<url><loc>${HOST}/${p}</loc></url>`);
+  fs.writeFileSync(
+    "site/dist/sitemap.xml",
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>\n`,
+  );
+  fs.writeFileSync(
+    "site/dist/robots.txt",
+    `User-agent: *\nAllow: /\n\nSitemap: ${HOST}/sitemap.xml\n`,
   );
 };
 const options = {
@@ -104,7 +189,7 @@ const options = {
   minify: true,
   format: "esm",
   target: "es2022",
-  define: { SIZES: JSON.stringify(SIZES), LABELS: JSON.stringify(LABELS) },
+  define: { PAGES: JSON.stringify(PAGES) },
   external: ["/fonts/*"],
   plugins: [
     {
