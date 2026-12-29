@@ -39,13 +39,32 @@ const want = (name) =>
       delete asked[name];
       live.forEach((e) => e.name === name && !e.object && lose(e));
     }));
+/** Any CSS colour as red, green, blue and alpha, 0 to 255. Newer kinds like oklch() are painted once to find out. */
+const seenColours = {};
+let paint;
+const rgba = (c) => {
+  if (c.startsWith("rgb")) {
+    const [r, g, b, a = 1] = c.match(/[\d.]+/g).map(Number);
+    return [r, g, b, a * 255];
+  }
+  if (!seenColours[c]) {
+    if (!paint) {
+      const canvas = document.createElement("canvas");
+      canvas.width = canvas.height = 1;
+      paint = canvas.getContext("2d", { willReadFrequently: true });
+    }
+    paint.clearRect(0, 0, 1, 1);
+    paint.fillStyle = c;
+    paint.fillRect(0, 0, 1, 1);
+    seenColours[c] = paint.getImageData(0, 0, 1, 1).data;
+  }
+  return seenColours[c];
+};
 /** 1 when the page behind an element is dark. Shadows have to be stronger to show there. */
 const night = (e) => {
   for (; e; e = e.parentElement ?? e.getRootNode().host) {
-    const c = getComputedStyle(e)
-      .backgroundColor.match(/[\d.]+/g)
-      ?.map(Number);
-    if (c && (c[3] ?? 1) > 0.5) return c[0] * 0.3 + c[1] * 0.6 + c[2] * 0.1 < 90 ? 1 : 0;
+    const [r, g, b, a] = rgba(getComputedStyle(e).backgroundColor);
+    if (a > 127) return r * 0.3 + g * 0.6 + b * 0.1 < 90 ? 1 : 0;
   }
   return 0;
 };
