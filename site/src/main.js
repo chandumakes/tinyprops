@@ -1,16 +1,20 @@
 import { register } from "../../src/element.js";
-import { repaint } from "./brand.js";
+import { hero } from "./hero.js";
 import { seek, start } from "./home.js";
-import { $, keep, root } from "./kit.js";
+import { $ } from "./kit.js";
 import { clay } from "./props/clay.js";
 import { signature } from "./props/signature.js";
 import { loud, setSound } from "./sound.js";
 import { now } from "./page.js";
-import { calm } from "./spring.js";
 import { stills } from "./stills.js";
+import { theme } from "./theme.js";
 register(signature, clay);
-if ($("#home")) start($("#home"));
+if ($("#home")) {
+  start($("#home"));
+  hero();
+}
 setSound(loud);
+theme();
 
 // Cmd K, Ctrl K or / goes to the search, from any page.
 const mac = /Mac|iP/.test(navigator.platform);
@@ -30,29 +34,6 @@ addEventListener("keydown", (e) => {
   e.preventDefault();
   seek();
 });
-
-const turn = () => {
-  root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
-  keep("theme", root.dataset.theme);
-  repaint();
-};
-$("#theme").onclick = async () => {
-  if (!document.startViewTransition || calm) return turn();
-  root.classList.add("switching");
-  try {
-    await document.startViewTransition(() => {
-      turn();
-      for (const p of document.querySelectorAll("tiny-prop")) {
-        p.look();
-        if (p.night !== p.dark) {
-          p.night = p.dark;
-          p.dirty = true;
-        }
-      }
-    }).finished;
-  } catch {}
-  root.classList.remove("switching");
-};
 
 stills(() => {
   const other = matchMedia("(pointer: coarse)").matches ? "another browser" : "your phone",

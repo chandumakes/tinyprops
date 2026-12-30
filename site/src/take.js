@@ -4,7 +4,6 @@ import { choices, dial, lever } from "./dials.js";
 import { makers, save, still } from "./download.js";
 import { $, copy, count, root, say, star, wait } from "./kit.js";
 import { able } from "./mp4.js";
-import { loud, onSound, setSound } from "./sound.js";
 import { toast } from "./toast.js";
 
 /** `state` says which prop it is and which name it signs; `address` is the link to share. Gives back what to call when that changes. */
@@ -16,12 +15,13 @@ export const taking = (state, address) => {
 
   // ── Code ──
   let kind = 0,
-    size = 160;
+    size = 160,
+    sound = false;
   const code = $("#snippet");
   const changed = () => {
     const now = state();
     if (!now) return;
-    const s = snippet(now.o, { ...now, kind, size, look, sound: loud });
+    const s = snippet(now.o, { ...now, kind, size, look, sound });
     if (code.textContent !== s) code.innerHTML = coloured(s, kind);
     prepare();
   };
@@ -65,7 +65,7 @@ export const taking = (state, address) => {
     true,
   );
 
-  // ── Customise. What you see and hear is what you copy and save. ──
+  // ── Customise. What you see is what you copy and save. ──
   const look = { color: 1, contrast: 1 },
     dials = $("#dials");
   for (const [key, name] of [
@@ -106,7 +106,13 @@ export const taking = (state, address) => {
       changed();
     },
   });
-  const tilt = lever(dials, "Sound", loud, () => setSound(!loud));
+  // Only for the code. The props on the page are heard anyway.
+  const tilt = lever(dials, "Sound", sound, () => {
+    sound = !sound;
+    tilt(sound);
+    changed();
+  });
+  tilt(sound);
 
   // ── Download. The file is made as soon as the menu opens, so its real size shows and saving is instant. ──
   const want = { type: "gif", size: 512, back: "clear" },
@@ -195,10 +201,5 @@ export const taking = (state, address) => {
     $("#type [value=mp4]").hidden = !yes;
     pickType(want.type);
   });
-  onSound((on) => {
-    tilt(on);
-    changed();
-  });
-
   return changed;
 };

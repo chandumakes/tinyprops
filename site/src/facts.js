@@ -4,6 +4,9 @@ import { slug } from "./address.js";
 import tints from "./tints.json" with { type: "json" };
 import { words } from "./words.js";
 
+// Marked "New" on the homepage. Swap these for the next ones.
+export const fresh = `dog goats cards undo butterfly castle combo doorbell cctv boomerang jar gauge
+  typewriter pigeon parrot bouquet sorter gavel`.split(/\s+/);
 // These two stay as they are until the next press, so they say something else while they're open or on.
 export const stays = ["padlock", "lamp"];
 const other = {
@@ -22,12 +25,13 @@ export const tint = (o) => `--tint:${tints[o.name]}`;
 
 const prop = (o) =>
     `<tiny-prop name="${o.name}"${o.name === "pencil" ? ' text="tinyprops"' : ""} play="none" aria-hidden="true"></tiny-prop>`,
-  icon = (label, shape) =>
-    `<button type="button" aria-label="${label}" title="${label}"><svg viewBox="0 0 16 16">${shape}<path class="tick" d="M4 8.500 7 11.300 12.200 5"/></svg></button>`,
-  icons = `<div class="icons">${icon("Copy the code", '<rect x="5.500" y="5.500" width="7.500" height="7.500" rx="2.200"/><path d="M10.500 3.200A2.200 2.200 0 0 0 8.800 2.500H4.700a2.200 2.200 0 0 0-2.200 2.200v4.100c0 .7.300 1.300.7 1.700"/>')}${icon("Download a GIF", '<path d="M8 2.500v7.200M4.900 6.800 8 9.900l3.100-3.100M3 13.300h10"/>')}</div>`;
+  icon = (label, name, shape) =>
+    `<button type="button" class="${name}" aria-label="${label}" title="${label}"><svg viewBox="0 0 20 20">${shape}<path class="tick" d="M5 10.600 8.500 14 15 6.500"/></svg></button>`,
+  // Two solid sparkles, and an arrow that drops into its tray.
+  icons = `<div class="icons">${icon("Copy for your AI", "ai", '<path d="M8.200 3.100c.8 4 2.100 5.300 6.100 6.100-4 .8-5.300 2.100-6.100 6.100-.8-4-2.100-5.300-6.100-6.100 4-.8 5.300-2.100 6.100-6.100Z"/><path class="pale" d="M15.200 11.700c.4 2 1 2.600 3 3-2 .4-2.600 1-3 3-.4-2-1-2.600-3-3 2-.4 2.600-1 3-3Z"/>')}${icon("Download a GIF", "get", '<path class="pale" d="M3.200 12.600v1.800a2.200 2.200 0 0 0 2.200 2.200h9.200a2.200 2.200 0 0 0 2.200-2.200v-1.800"/><path d="M8.700 3.400h2.600v4.700h2.500L10 12.300 6.200 8.100h2.500Z"/>')}</div>`;
 /** One prop in the grid, leading to its page. */
 export const tile = (o, i) =>
-  `<div class="tile" data-name="${o.name}" style="${tint(o)}${i ? `;--i:${Math.min(i, 24)}` : ""}"><a href="/${slug(o)}" draggable="false" aria-label="${o.title}, for ${o.use}"></a>${prop(o)}<span>${o.use}</span>${icons}</div>`;
+  `<div class="tile" data-name="${o.name}" style="${tint(o)}${i ? `;--i:${Math.min(i, 24)}` : ""}"><a href="/${slug(o)}" draggable="false" aria-label="${o.title}, for ${o.use}${fresh.includes(o.name) ? ", new" : ""}"></a>${prop(o)}<span>${o.use}</span>${fresh.includes(o.name) ? "<i>New</i>" : ""}${icons}</div>`;
 /** The prop with its neighbours, two on each side. */
 export const near = (list, o) => {
   const at = Math.max(0, list.indexOf(o)),

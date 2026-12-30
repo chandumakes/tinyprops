@@ -1,7 +1,7 @@
 // Some browsers can't draw 3D. There, and only there, each prop gets a picture of itself.
 let told;
 const still = (e) => {
-  if (!e.hasAttribute("failed") || !e.name || e.name === "logo") return;
+  if (!e.hasAttribute("failed") || !e.name || ["logo", "three"].includes(e.name)) return;
   const img = e.querySelector("img") ?? e.appendChild(new Image());
   img.alt = "";
   const src = `/stills/${e.name}.webp`;

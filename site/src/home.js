@@ -4,6 +4,7 @@ import { GPT, slug } from "./address.js";
 import { ask, lump } from "./ask.js";
 import { snippet } from "./code.js";
 import { makers, save, still } from "./download.js";
+import { fresh } from "./facts.js";
 import groups from "./groups.json";
 import { $, count, copy, make, mark, plain, say, star, wait } from "./kit.js";
 import { find, leave, now, open } from "./page.js";
@@ -12,7 +13,7 @@ import { calm } from "./spring.js";
 import { toast } from "./toast.js";
 import { also } from "./words.js";
 
-/** A tile plays when pointed at and opens its page when pressed. Copy and Download wait in its corner. */
+/** A tile plays when pointed at and opens its page when pressed. Copy for an AI and Download wait in its corner. */
 const wire = (tile) => {
   const o = objects.find((o) => o.name === tile.dataset.name),
     p = tile.querySelector("tiny-prop"),
@@ -41,7 +42,7 @@ const wire = (tile) => {
     open(o);
   };
   copies.onclick = async () => {
-    if (!(await copy(snippet(o, { sound: loud })))) return;
+    if (!(await copy(snippet(o, { kind: 2 }), "stamp", "Copied. Paste it to your AI"))) return;
     tick(copies);
     count("code", o.name);
     star();
@@ -113,6 +114,7 @@ export const start = (home) => {
       o.title,
       o.use,
       also[o.name],
+      fresh.includes(o.name) ? "new" : "",
       Object.keys(groups).find((g) => groups[g].includes(o.name)),
     ]
       .join(" ")

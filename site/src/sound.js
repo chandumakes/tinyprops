@@ -2,12 +2,6 @@
 import { $, keep, kept } from "./kit.js";
 
 export let loud = kept("sound") !== "off";
-const heard = [];
-/** Runs now and after every change. */
-export const onSound = (f) => {
-  heard.push(f);
-  f(loud);
-};
 export const setSound = (on) => {
   loud = on;
   keep("sound", on ? "on" : "off");
@@ -16,7 +10,6 @@ export const setSound = (on) => {
     if (!on) p.hush();
   }
   icon.setAttribute("aria-pressed", on);
-  heard.forEach((f) => f(on));
 };
 // Browsers keep a page silent until the first click, after every refresh too. Until then the icon says so, and pressing it wakes the sound instead of turning it off.
 const icon = $("#sound");
