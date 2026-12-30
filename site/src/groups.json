@@ -16,7 +16,8 @@
     "umbrella",
     "thermometer",
     "icecream",
-    "progress"
+    "progress",
+    "hamster"
   ],
   "Account": [
     "chick",
@@ -37,7 +38,13 @@
     "chameleon",
     "globe",
     "rope",
-    "cookie"
+    "cookie",
+    "turtle",
+    "dog",
+    "castle",
+    "combo",
+    "doorbell",
+    "cctv"
   ],
   "Files": [
     "folder",
@@ -54,7 +61,9 @@
     "stamp",
     "eraser",
     "toaster",
-    "bookmark"
+    "bookmark",
+    "puffer",
+    "sorter"
   ],
   "Work": [
     "todo",
@@ -69,7 +78,8 @@
     "funnel",
     "plant",
     "target",
-    "flag"
+    "flag",
+    "gavel"
   ],
   "Build": [
     "rocket",
@@ -89,7 +99,11 @@
     "hammer",
     "extinguisher",
     "flask",
-    "branch"
+    "branch",
+    "goats",
+    "cards",
+    "undo",
+    "butterfly"
   ],
   "Messages": [
     "mailbox",
@@ -106,7 +120,11 @@
     "mic",
     "radio",
     "scissors",
-    "mood"
+    "mood",
+    "cat",
+    "typewriter",
+    "pigeon",
+    "parrot"
   ],
   "Shop": [
     "cart",
@@ -126,7 +144,10 @@
     "burger",
     "crown",
     "gem",
-    "infinity"
+    "infinity",
+    "boomerang",
+    "jar",
+    "gauge"
   ],
   "Wins": [
     "heart",
@@ -139,7 +160,8 @@
     "podium",
     "levelup",
     "candle",
-    "dice"
+    "dice",
+    "bouquet"
   ],
   "Learn": [
     "compass",

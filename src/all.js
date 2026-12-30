@@ -2,60 +2,82 @@
 import { register } from "./element.js";
 import { mailbox } from "./props/mailbox.js";
 import { check } from "./props/check.js";
+import { dog } from "./props/dog.js";
 import { heart } from "./props/heart.js";
 import { padlock } from "./props/padlock.js";
 import { cart } from "./props/cart.js";
+import { goats } from "./props/goats.js";
 import { bell } from "./props/bell.js";
+import { cat } from "./props/cat.js";
+import { butterfly } from "./props/butterfly.js";
 import { rocket } from "./props/rocket.js";
+import { puffer } from "./props/puffer.js";
 import { todo } from "./props/todo.js";
+import { typewriter } from "./props/typewriter.js";
 import { letter } from "./props/letter.js";
+import { hamster } from "./props/hamster.js";
+import { castle } from "./props/castle.js";
 import { wifi } from "./props/wifi.js";
+import { turtle } from "./props/turtle.js";
 import { register as till } from "./props/register.js";
+import { undo } from "./props/undo.js";
 import { chick } from "./props/chick.js";
 import { trophy } from "./props/trophy.js";
 import { plane } from "./props/plane.js";
+import { pigeon } from "./props/pigeon.js";
 import { bug } from "./props/bug.js";
 import { chart } from "./props/chart.js";
 import { gift } from "./props/gift.js";
+import { bouquet } from "./props/bouquet.js";
 import { code } from "./props/code.js";
 import { cloud } from "./props/cloud.js";
 import { warning } from "./props/warning.js";
+import { cards } from "./props/cards.js";
 import { robot } from "./props/robot.js";
 import { link } from "./props/link.js";
 import { qr } from "./props/qr.js";
 import { team } from "./props/team.js";
+import { parrot } from "./props/parrot.js";
 import { bag } from "./props/bag.js";
 import { terminal } from "./props/terminal.js";
 import { folder } from "./props/folder.js";
+import { boomerang } from "./props/boomerang.js";
 import { bunny } from "./props/bunny.js";
 import { branch } from "./props/branch.js";
 import { stop } from "./props/stop.js";
 import { compass } from "./props/compass.js";
+import { combo } from "./props/combo.js";
 import { kanban } from "./props/kanban.js";
 import { progress } from "./props/progress.js";
 import { burst } from "./props/burst.js";
+import { cctv } from "./props/cctv.js";
 import { chat } from "./props/chat.js";
 import { popper } from "./props/popper.js";
 import { credit } from "./props/credit.js";
 import { mood } from "./props/mood.js";
+import { sorter } from "./props/sorter.js";
 import { database } from "./props/database.js";
 import { picture } from "./props/picture.js";
 import { door } from "./props/door.js";
 import { hourglass } from "./props/hourglass.js";
+import { doorbell } from "./props/doorbell.js";
 import { bulb } from "./props/bulb.js";
 import { calendar } from "./props/calendar.js";
 import { at } from "./props/at.js";
 import { note } from "./props/note.js";
+import { gavel } from "./props/gavel.js";
 import { server } from "./props/server.js";
 import { cabinet } from "./props/cabinet.js";
 import { star } from "./props/star.js";
 import { key } from "./props/key.js";
 import { washer } from "./props/washer.js";
+import { jar } from "./props/jar.js";
 import { magnifier } from "./props/magnifier.js";
 import { clock } from "./props/clock.js";
 import { tag } from "./props/tag.js";
 import { bolt } from "./props/bolt.js";
 import { chest } from "./props/chest.js";
+import { gauge } from "./props/gauge.js";
 import { shield } from "./props/shield.js";
 import { battery } from "./props/battery.js";
 import { webcam } from "./props/webcam.js";
@@ -144,60 +166,82 @@ export { names } from "./names.js";
 export const props = [
   mailbox,
   check,
+  dog,
   heart,
   padlock,
   cart,
+  goats,
   bell,
+  cat,
+  butterfly,
   rocket,
+  puffer,
   todo,
+  typewriter,
   letter,
+  hamster,
+  castle,
   wifi,
+  turtle,
   till,
+  undo,
   chick,
   trophy,
   plane,
+  pigeon,
   bug,
   chart,
   gift,
+  bouquet,
   code,
   cloud,
   warning,
+  cards,
   robot,
   link,
   qr,
   team,
+  parrot,
   bag,
   terminal,
   folder,
+  boomerang,
   bunny,
   branch,
   stop,
   compass,
+  combo,
   kanban,
   progress,
   burst,
+  cctv,
   chat,
   popper,
   credit,
   mood,
+  sorter,
   database,
   picture,
   door,
   hourglass,
+  doorbell,
   bulb,
   calendar,
   at,
   note,
+  gavel,
   server,
   cabinet,
   star,
   key,
   washer,
+  jar,
   magnifier,
   clock,
   tag,
   bolt,
   chest,
+  gauge,
   shield,
   battery,
   webcam,

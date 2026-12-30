@@ -1,5 +1,115 @@
 // For each prop: what it's for (its page says this after what it does), then an example message, a title and a line, for the places it's shown in.
 export const about = {
+  dog: [
+    "For signing in, or coming back after a while away.",
+    "Welcome back",
+    "We kept everything where you left it.",
+  ],
+  goats: [
+    "For two changes to the same thing, in code, a document or a calendar.",
+    "These changes clash",
+    "Pick which one to keep.",
+  ],
+  cards: [
+    "For failed tests, broken builds and checks that didn’t pass.",
+    "1 test failed",
+    "Everything else still passes.",
+  ],
+  undo: [
+    "For undoing a release, a change or a delete.",
+    "You’re back on the last version",
+    "Nothing was lost.",
+  ],
+  butterfly: [
+    "For new versions, redesigns and anything that just got better.",
+    "An update is ready",
+    "It only takes a minute.",
+  ],
+  castle: [
+    "For sessions, links and codes that ran out of time.",
+    "Your session expired",
+    "Sign in again to pick up where you left off.",
+  ],
+  combo: [
+    "For passwords that are too short or too easy to guess.",
+    "That password is too weak",
+    "Make it longer, or add a few more words.",
+  ],
+  doorbell: [
+    "For someone asking to join a team, a file or a call.",
+    "Someone’s at the door",
+    "They’d like to join your team.",
+  ],
+  cctv: [
+    "For logins from a new place, a new device or at an odd hour.",
+    "Was this you?",
+    "Someone signed in from a new device.",
+  ],
+  boomerang: [
+    "For refunds, returns and payments that were sent back.",
+    "Your refund is on its way",
+    "It should land in 3 to 5 days.",
+  ],
+  jar: [
+    "For products, seats and tickets that are all gone.",
+    "It’s sold out",
+    "We can tell you when it’s back.",
+  ],
+  gauge: [
+    "For credits, tokens and trials that have run out.",
+    "You’re out of credits",
+    "Top up to keep going.",
+  ],
+  typewriter: [
+    "For AI that’s writing, drafts and someone typing a reply.",
+    "Writing your draft",
+    "You can edit it in a moment.",
+  ],
+  pigeon: [
+    "For messages, emails and texts that never arrived.",
+    "Your message didn’t arrive",
+    "Check the address and send it again.",
+  ],
+  parrot: [
+    "For voice notes, dictation and anything that talks back.",
+    "1 new voice note",
+    "It’s 12 seconds long.",
+  ],
+  bouquet: [
+    "For donations, reviews and people who helped you out.",
+    "Thank you",
+    "It means a lot to us.",
+  ],
+  sorter: [
+    "For files your app can’t open.",
+    "We can’t open that file",
+    "Try a PNG, a JPG or a PDF.",
+  ],
+  gavel: [
+    "For requests, expenses and documents that got a yes.",
+    "It’s approved",
+    "You can go ahead now.",
+  ],
+  cat: [
+    "For an inbox, a to-do list or notifications with nothing left in them.",
+    "You’re all caught up",
+    "Nothing new since this morning.",
+  ],
+  puffer: [
+    "For uploads that go over the limit.",
+    "That file is too big",
+    "Try one that’s smaller than 10 MB.",
+  ],
+  hamster: [
+    "For work that takes a while, like exports, uploads and long reports.",
+    "Working on it",
+    "This can take a minute or two.",
+  ],
+  turtle: [
+    "For profiles, posts and folders that only their owner can see now.",
+    "It’s private now",
+    "Only you can see this.",
+  ],
   check: [
     "For a form, a setup step or a change that worked.",
     "You’re all set",

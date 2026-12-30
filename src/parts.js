@@ -12,7 +12,10 @@ import {
   tube,
   plate,
   paint,
+  ink,
 } from "./engine.js";
+
+const white = paint("#ffffff", 0.25);
 
 const LIT = [
   "1110111",
@@ -202,6 +205,20 @@ const SIGNS = {
     ],
   ],
   0: [round8(0.21, 0.34)],
+  4: [
+    [
+      [0.1, -0.34, 0],
+      [0.1, 0.34, 0],
+    ],
+    [
+      [0.1, 0.34, 0],
+      [-0.22, -0.12, 0],
+    ],
+    [
+      [-0.22, -0.12, 0],
+      [0.25, -0.12, 0],
+    ],
+  ],
   2: [
     [
       [-0.2, 0.18, 0],
@@ -371,6 +388,28 @@ export const brick = (c, half, r) => (p) => {
     d = Math.max(z, 0);
   return Math.sqrt(a * a + b * b + d * d) + Math.min(0, Math.max(x, y, z)) - r;
 };
+/** A dark, shiny eye that looks along z. `turn` faces it sideways. Set `sy` to blink. */
+export const eye = (parent, r, x, y, z, turn = 0, up = 0) => {
+  const g = group(parent, x, y, z);
+  g.ry = turn;
+  g.rx = -up;
+  add(g, ball(r, 1.2), ink).sz = 0.6;
+  add(g, ball(r * 0.34), white, r * 0.32, r * 0.52, r * 0.52);
+  return g;
+};
+/** One side of a round shape, with an inside, so it can open. `side` is 1 for +x and -1 for -x. */
+export const half = (s, side, thick = 0.96) => {
+  const t = [];
+  for (let i = 0; i < s.t.length; i += 3)
+    if ((s.p[s.t[i] * 3] + s.p[s.t[i + 1] * 3] + s.p[s.t[i + 2] * 3]) * side > 0)
+      t.push(s.t[i], s.t[i + 1], s.t[i + 2]);
+  const n = s.p.length / 3;
+  return mesh(
+    [...s.p, ...s.p.map((v, i) => (i % 3 === 1 ? v : v * thick))],
+    [...s.n, ...s.n.map((v) => -v)],
+    [...t, ...t.map((i) => i + n)],
+  );
+};
 /** Joins a few shapes with their own softness, for use inside `melt`. */
 export const blend =
   (soft, ...parts) =>
@@ -456,4 +495,67 @@ export const melt = (parts, soft, from, far = 1.6, rows = 60, cols = 92) => {
         t.push(...[0, cols + 1, cols + 2, 0, cols + 2, 1].map((v) => i * (cols + 1) + j + v));
     }
   return mesh(p, n, t);
+};
+
+/** A leaf that grows along x and faces up: folded along its middle, pointed, and bent down by `droop`. */
+export const leaf = (long, wide, { fold = 0.35, droop = 0.3, thick = 0.018 } = {}) => {
+  const U = 28,
+    V = 28,
+    spot = (u, a) => {
+      const w = wide * 1.94 * u ** 0.62 * (1 - u) ** 0.86,
+        z = Math.cos(a) * w,
+        e = thick * Math.min(1, w / (wide * 0.3));
+      return [
+        long * u,
+        long * (0.5 * u - 0.5 * u * u - droop * u * u) +
+          fold * (Math.sqrt(z * z + 0.0006) - 0.0245) +
+          Math.sin(a) * e,
+        z,
+      ];
+    },
+    p = [],
+    n = [],
+    t = [];
+  for (let i = 0; i <= U; i++)
+    for (let j = 0; j <= V; j++) {
+      const u = Math.min(0.996, Math.max(0.004, i / U)),
+        a = (j / V) * Math.PI * 2,
+        q = spot(u, a),
+        x = spot(u + 0.002, a).map((v, k) => v - q[k]),
+        y = spot(u, a + 0.01).map((v, k) => v - q[k]),
+        m = [x[2] * y[1] - x[1] * y[2], x[0] * y[2] - x[2] * y[0], x[1] * y[0] - x[0] * y[1]],
+        l = Math.hypot(...m) || 1,
+        // The top looks up and the underside looks down.
+        g = m[1] * Math.sin(a) < 0 ? -1 : 1;
+      p.push(...q);
+      n.push(...m.map((v) => (v / l) * g));
+      if (i < U && j < V) t.push(...[0, V + 1, V + 2, 0, V + 2, 1].map((v) => i * (V + 1) + j + v));
+    }
+  return mesh(p, n, t);
+};
+/**
+ * A wing of overlapping feathers, hanging from the shoulder. `side` is 1 for +x and -1 for -x.
+ * Each row: [paint, how many, longest, shortest, width, how far out, folded from, to, open from, to], angles from straight down to straight back.
+ * `spread(0)` folds it and `spread(1)` fans it out.
+ */
+export const wing = (parent, side, rows) => {
+  const g = group(parent),
+    s = group(g),
+    all = [];
+  s.ry = (side * Math.PI) / 2;
+  for (const [mat, count, long, short, wide, out, a, b, c, d] of rows)
+    for (let i = 0; i < count; i++) {
+      const k = count > 1 ? i / (count - 1) : 0,
+        l = long + (short - long) * k,
+        f = group(s, side * (0.05 - k * 0.1), 0, out + i * 0.009),
+        o = add(f, ball(l / 2, 1), mat, 0, -l / 2 + 0.03);
+      o.sx = wide / l;
+      o.sz = 0.075 / l;
+      all.push([f, a + (b - a) * k, c + (d - c) * k]);
+    }
+  g.spread = (k) => {
+    for (const [f, from, to] of all) f.rz = side * (from + (to - from) * k);
+  };
+  g.spread(0);
+  return g;
 };
