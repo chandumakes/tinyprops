@@ -1,5 +1,5 @@
 // Run this after adding a prop: `npm run sync`.
-// It lists every prop in the places that need to know: names, imports, types, README and skill.
+// It lists every prop in the places that need to know: names, imports, types and skill.
 import fs from "node:fs";
 import { format, resolveConfig } from "prettier";
 
@@ -68,27 +68,6 @@ await write(
     read("types/index.d.ts"),
     /export type PropName =[^;]*;/,
     `export type PropName = ${types};`,
-  ),
-);
-
-const list = Object.entries(groups)
-  .map(([group, all]) => `**${group}**: ${all.map((n) => `\`${n}\` ${use(n)}`).join(", ")}\n`)
-  .join("\n");
-await write(
-  "README.md",
-  swap(
-    read("README.md"),
-    /## The props\n[\s\S]*?(?=\n## )/,
-    `## The props
-
-<a href="https://tinyprops.dev"><img src="https://raw.githubusercontent.com/chandumakes/tinyprops/main/.github/props.webp" alt="All the props in rows"></a>
-
-<details>
-<summary>Every name, and what it's for</summary>
-
-${list}
-</details>
-`,
   ),
 );
 
