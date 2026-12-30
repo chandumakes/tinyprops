@@ -81,7 +81,7 @@ const each = (Object.values(SIZES).reduce((a, b) => a + +b, 0) / props.length).t
 const { props: all } = await import("../src/all.js"),
   { GPT, heading, slug } = await import("../site/src/address.js"),
   { facts, near, tile, tint } = await import("../site/src/facts.js"),
-  { coloured, snippet } = await import("../site/src/code.js"),
+  { coloured, painted, snippet } = await import("../site/src/code.js"),
   { line } = await import("../site/src/lines.js"),
   groups = JSON.parse(fs.readFileSync("site/src/groups.json", "utf8")),
   choice = (all) =>
@@ -104,6 +104,51 @@ const page = () => {
     home = source.replace(/<!--.*?-->/g, "").replace("{{tiles}}", all.map(tile).join("")),
     alone = source.replace(/<!--(home|fold)-->.*?<!--\/\1-->/gs, "").replace(/<!--.*?-->/g, "");
   fs.writeFileSync("site/dist/index.html", home);
+  // The docs share the header and footer. Every heading gets an address and a place in the list beside them.
+  const toc = [],
+    id = (s) => s.toLowerCase().replace(/[^a-z]+/g, "-"),
+    plain = (s) => s.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&"),
+    docs = fs
+      .readFileSync("site/src/docs.html", "utf8")
+      .replaceAll("{{size}}", size)
+      .replaceAll("{{each}}", each)
+      .replace(/<section>\s*<h2>(.*?)<\/h2>/g, (_, h) => {
+        toc.push(`<a href="#${id(h)}">${h}</a>`);
+        return `<section id="${id(h)}"><h2>${h}</h2>`;
+      })
+      .replace(
+        /<pre data-code="(\w+)"( hidden)?>(.*?)<\/pre>/gs,
+        (_, kind, hidden = "", code) =>
+          `<div class="code"${hidden}><pre>${painted(plain(code), kind)}</pre><button type="button">Copy</button></div>`,
+      )
+      .replace("{{toc}}", () => toc.join(""));
+  const beside = (path, title, about, body) => {
+    let html = alone.replace(/<main>.*<\/main>/s, () => `<main>${body}</main>`);
+    for (const [was, now] of [
+      [/<title>.*<\/title>/, `<title>${title} | Tinyprops</title>`],
+      [/(name="description" content=")[^"]*/, `$1${about}`],
+      [/(rel="canonical" href=")[^"]*/, `$1${HOST}/${path}`],
+      [/(og:title" content=")[^"]*/, `$1${title} | Tinyprops`],
+      [/(og:url" content=")[^"]*/, `$1${HOST}/${path}`],
+      ["/main.js", `/${path}.js`],
+      [`class="${path}" href="/${path}"`, '$& aria-current="page"'],
+    ])
+      html = html.replace(was, now);
+    if (serve) fs.mkdirSync(`site/dist/${path}`, { recursive: true });
+    fs.writeFileSync(`site/dist/${path}${serve ? "/index" : ""}.html`, html);
+  };
+  beside(
+    "docs",
+    "Docs",
+    "How to add animated 3D icons to HTML, React, Vue, Svelte or Next.js, and play them when something happens.",
+    docs,
+  );
+  beside(
+    "why",
+    "Why I made this",
+    "It all started with an empty screen.",
+    fs.readFileSync("site/src/why.html", "utf8"),
+  );
   for (const o of all) {
     const address = `${HOST}/${PAGES[o.name]}`,
       f = facts(o),
@@ -161,9 +206,11 @@ const page = () => {
 > Animated 3D icons for the moments in an app. Each one is a small web component that plays its action when the app calls play(). Free, MIT licence.
 
 Install: npm install tinyprops, then import "tinyprops". Without a build step: <script type="module" src="${HOST}/tinyprops.js"></script>
-Show one: <tiny-prop name="bin" size="120" sound></tiny-prop>
+Show one: <tiny-prop name="bin" size="120" play="none"></tiny-prop>
 Play it when the moment happens: document.querySelector("tiny-prop").play()
-React types and everything else: https://github.com/chandumakes/tinyprops
+It is silent. Only add the sound attribute if the person asks for sound.
+Docs: ${HOST}/docs
+Source: https://github.com/chandumakes/tinyprops
 
 When someone asks which props fit their app, ask what the app does, then suggest a prop for each moment people will notice: something finished, sent, paid, failed or empty. A few well placed ones beat many. Use only the names below.
 
@@ -172,7 +219,9 @@ When someone asks which props fit their app, ask what the app does, then suggest
 ${all.map((o) => `- [${o.name}](${HOST}/${PAGES[o.name]}): ${o.use}. ${facts(o).about}`).join("\n")}
 `,
   );
-  const urls = ["", ...Object.values(PAGES)].map((p) => `<url><loc>${HOST}/${p}</loc></url>`);
+  const urls = ["", "docs", "why", ...Object.values(PAGES)].map(
+    (p) => `<url><loc>${HOST}/${p}</loc></url>`,
+  );
   fs.writeFileSync(
     "site/dist/sitemap.xml",
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>\n`,
@@ -183,7 +232,13 @@ ${all.map((o) => `- [${o.name}](${HOST}/${PAGES[o.name]}): ${o.use}. ${facts(o).
   );
 };
 const options = {
-  entryPoints: { main: "site/src/main.js", lost: "site/src/lost.js", style: "site/src/style.css" },
+  entryPoints: {
+    main: "site/src/main.js",
+    docs: "site/src/docs.js",
+    why: "site/src/why.js",
+    lost: "site/src/lost.js",
+    style: "site/src/style.css",
+  },
   outdir: "site/dist",
   bundle: true,
   minify: true,

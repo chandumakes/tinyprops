@@ -1,0 +1,163 @@
+<nav id="toc" aria-label="On this page">{{toc}}</nav>
+<article id="docs">
+  <h1>Docs</h1>
+  <p class="lead">Add a prop, then play it when something happens in your app. <a href="/why">Why I made this</a></p>
+
+  <section>
+    <h2>Install</h2>
+    <pre data-code="sh">npm install tinyprops</pre>
+    <p>No build step? Add this to your page instead:</p>
+    <pre data-code="html">&lt;script type="module" src="https://tinyprops.dev/tinyprops.js"&gt;&lt;/script&gt;</pre>
+  </section>
+
+  <section>
+    <h2>Use it</h2>
+    <p>Play the prop once the thing has really happened, not when the button is pressed. Try it:</p>
+    <div class="try"><button class="act" type="button" id="delete"><tiny-prop name="bin" play="none" aria-hidden="true"></tiny-prop><span>Delete file</span></button></div>
+    <div class="tabs">
+      <div class="pick" role="group" aria-label="Code for" style="--of: 4"><i></i><button type="button" aria-pressed="true">HTML</button><button type="button" aria-pressed="false">React</button><button type="button" aria-pressed="false">Vue</button><button type="button" aria-pressed="false">Svelte</button></div>
+      <pre data-code="html">&lt;button id="delete"&gt;
+  &lt;tiny-prop name="bin" size="48" play="none"&gt;&lt;/tiny-prop&gt;
+  Delete file
+&lt;/button&gt;
+
+&lt;script type="module"&gt;
+  import "https://tinyprops.dev/tinyprops.js"
+
+  const button = document.querySelector("#delete")
+  button.onclick = async () =&gt; {
+    await deleteFile()
+    button.querySelector("tiny-prop").play()
+  }
+&lt;/script&gt;</pre>
+      <pre data-code="jsx" hidden>import { useRef } from "react"
+import "tinyprops"
+
+export function DeleteButton({ onDelete }) {
+  const bin = useRef(null)
+
+  const remove = async () =&gt; {
+    await onDelete()
+    bin.current.play()
+  }
+
+  return (
+    &lt;button onClick={remove}&gt;
+      &lt;tiny-prop ref={bin} name="bin" size="48" play="none" /&gt;
+      Delete file
+    &lt;/button&gt;
+  )
+}</pre>
+      <pre data-code="html" hidden>&lt;script setup&gt;
+import { ref } from "vue"
+import "tinyprops"
+
+const props = defineProps(["onDelete"])
+const bin = ref(null)
+
+const remove = async () =&gt; {
+  await props.onDelete()
+  bin.value.play()
+}
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;button @click="remove"&gt;
+    &lt;tiny-prop ref="bin" name="bin" size="48" play="none" /&gt;
+    Delete file
+  &lt;/button&gt;
+&lt;/template&gt;</pre>
+      <pre data-code="html" hidden>&lt;script&gt;
+  import "tinyprops"
+
+  let { onDelete } = $props()
+  let bin
+
+  const remove = async () =&gt; {
+    await onDelete()
+    bin.play()
+  }
+&lt;/script&gt;
+
+&lt;button onclick={remove}&gt;
+  &lt;tiny-prop bind:this={bin} name="bin" size="48" play="none"&gt;&lt;/tiny-prop&gt;
+  Delete file
+&lt;/button&gt;</pre>
+    </div>
+    <ul>
+      <li><b>Next.js</b>: use the React code in a client component, with <code>"use client"</code> at the top.</li>
+      <li><b>TypeScript in React</b>: add <code>import type {} from "tinyprops/react"</code> once.</li>
+      <li><b>React 18</b>: turn <code>hold</code> and <code>sound</code> off with <code>undefined</code>, not <code>false</code>.</li>
+      <li><b>Vue</b>: set <code>isCustomElement: (tag) =&gt; tag === "tiny-prop"</code> in the compiler options, or it warns about an unknown component.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Settings</h2>
+    <p>All of them are attributes. Only <code>name</code> is needed.</p>
+    <dl>
+      <dt>name</dt><dd>Which prop. Every prop’s page shows its name in the code.</dd>
+      <dt>size</dt><dd>Pixels or any CSS length. 160 unless you say otherwise. 48 is the smallest that reads well.</dd>
+      <dt>play</dt><dd>What starts it: <code>click</code> (normal), <code>hover</code>, <code>view</code> for when it scrolls into view, or <code>none</code> when only your code should.</dd>
+      <dt>hold</dt><dd>Stops at the key moment and stays there. Take it away and the prop goes back.</dd>
+      <dt>sound</dt><dd>Turns its sound on. Props are silent unless you add it, and only one is heard at a time.</dd>
+      <dt>color, contrast</dt><dd>0 to 2, where 1 is normal.</dd>
+      <dt>text</dt><dd>What the <a href="/signed">pencil</a> signs, up to 32 letters.</dd>
+      <dt>label</dt><dd>What screen readers say.</dd>
+    </dl>
+    <div class="try"><tiny-prop name="padlock" play="none" aria-hidden="true" style="--s: 130px"></tiny-prop><button class="act" type="button" id="hold" aria-pressed="false">Add hold</button></div>
+    <pre data-code="html">&lt;tiny-prop name="padlock" hold&gt;&lt;/tiny-prop&gt;</pre>
+  </section>
+
+  <section>
+    <h2>From code</h2>
+    <dl class="wide">
+      <dt>play()</dt><dd>Plays the action once. Returns a promise that resolves when it’s done.</dd>
+      <dt>play({ silent: true })</dt><dd>Without its sound.</dd>
+      <dt>play({ volume: 0.5 })</dt><dd>At half the volume.</dd>
+      <dt>hush()</dt><dd>Fades the sound out. The motion carries on.</dd>
+      <dt>setLook({ color: 1.2 })</dt><dd>Changes every prop at once. Import it from <code>tinyprops</code>.</dd>
+    </dl>
+    <p>Each prop also sends a <code>played</code> event when it has finished.</p>
+  </section>
+
+  <section>
+    <h2>Only the props you need</h2>
+    <p>A prop is downloaded the first time a page shows it, so you never pay for the ones you don’t use. To choose them yourself:</p>
+    <pre data-code="js">import { register } from "tinyprops/element"
+import { bin } from "tinyprops/props/bin"
+
+register(bin)</pre>
+    <p>For an app that has to work offline, <code>import "tinyprops/all"</code> brings every prop at once.</p>
+  </section>
+
+  <section>
+    <h2>Where it works</h2>
+    <dl>
+      <dt>Browsers</dt><dd>Chrome and Edge 97, Firefox 104, Safari 15.4, or newer.</dd>
+      <dt>Phones</dt><dd>Mobile websites, and web views inside an app. Not React Native, Flutter, SwiftUI or Jetpack Compose.</dd>
+      <dt>Not in</dt><dd>Emails, PDFs and pages without JavaScript. Download a GIF, MP4 or PNG from the prop’s page for those.</dd>
+      <dt>Size</dt><dd>About {{size}} KB to start, then about {{each}} KB for each prop, compressed.</dd>
+    </dl>
+    <p>It needs WebGL 2, which a few browsers have turned off. Put a picture inside the tag, and those people see that instead:</p>
+    <pre data-code="html">&lt;tiny-prop name="bin"&gt;&lt;img src="/bin.png" alt="" width="160"&gt;&lt;/tiny-prop&gt;</pre>
+  </section>
+
+  <section>
+    <h2>Good to know</h2>
+    <ul>
+      <li>One prop on a screen is usually enough.</li>
+      <li>Props notice light and dark by themselves. On pure black no shadow can show, so use a dark grey.</li>
+      <li>With reduced motion on, a prop shows its key moment as a still.</li>
+      <li>Browsers block sound until the first tap or key press on a page.</li>
+      <li>Things fly a little outside their box. If your page scrolls sideways on phones, add <code>overflow-x: clip</code> to the parent.</li>
+      <li>A misspelled name shows nothing, or the picture you put inside, and a warning in the console.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Let your AI do it</h2>
+    <pre data-code="sh">npx skills add chandumakes/tinyprops</pre>
+    <p>It picks the right prop for a moment in your app, or <a href="https://github.com/chandumakes/tinyprops/blob/main/skills/tinyprops/references/make-a-prop.md">makes a new one</a> in the same style. AIs can also read <a href="/llms.txt">llms.txt</a>.</p>
+  </section>
+</article>

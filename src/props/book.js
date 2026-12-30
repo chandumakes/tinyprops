@@ -3,7 +3,7 @@ import { add, group, box, matte, paint, ease, wobble, squash } from "../engine.j
 export const book = {
   name: "book",
   title: "Book",
-  use: "Docs",
+  use: "Guide",
   action: "Opens and flicks through a few pages.",
   yaw: 0.35,
   length: 3.05,
